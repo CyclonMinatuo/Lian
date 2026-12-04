@@ -100,12 +100,20 @@ public static class SceneSplitBuilder
 
     static Dictionary<char, LevelTile> BuildCityDict(Dictionary<string, LevelTile> t)
     {
+        // 三个入口必须是三块 symbol 不同的瓦片，否则导入 C 层后三个点位都成了 '1'，永远进结界 1
         return new Dictionary<char, LevelTile>
         {
             { '#', t["Tile_WallCity"] }, { '.', t["Tile_FloorCity"] }, { '=', t["Tile_Bridge"] },
-            { '1', t["Tile_Gate"] }, { '2', t["Tile_Gate"] }, { '3', t["Tile_Gate"] },
+            { '1', Gate(1, t) }, { '2', Gate(2, t) }, { '3', Gate(3, t) },
             { 'T', t["Tile_Npc"] }, { 'P', t["Tile_Spawn"] },
         };
+    }
+
+    static LevelTile Gate(int n, Dictionary<string, LevelTile> t)
+    {
+        var path = "Assets/Art/Tiles/Tile_Gate" + n + ".asset";
+        var tile = AssetDatabase.LoadAssetAtPath<LevelTile>(path);
+        return tile != null ? tile : t["Tile_Gate"];
     }
 
     static Dictionary<char, LevelTile> BuildDungeonDict(Dictionary<string, LevelTile> t)
