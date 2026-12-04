@@ -40,3 +40,6 @@ $RECYCLE.BIN/
 *.tmp
 *.log
 _tmp/
+
+# Windows 保留设备名（git 无法 stat）
+/CON

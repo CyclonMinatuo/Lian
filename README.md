@@ -340,3 +340,34 @@ Canvas (ScreenSpaceOverlay, 1920x1080 参考)
 - 无音效 / BGM
 - Edit 模式截图时 Canvas 临时切 ScreenSpaceCamera 并换 UI 层，仅供出图，不影响运行时
 - 玩家/人偶的位置由 C 逻辑驱动，场景里拖位置只在运行时之前有效；要改初始位置改地图上的出生点瓦片
+
+---
+
+## 十三、版本控制
+
+仓库同时推送到两个远程：
+
+| 远程 | 地址 |
+|---|---|
+| `origin` | https://github.com/CyclonMinatuo/Lian |
+| `gitee` | https://gitee.com/MINATUO/lian |
+
+一条命令双推：
+
+```bash
+bash push.sh          # 推 main
+bash push.sh 分支名    # 推其他分支
+```
+
+脚本会自动选链路：GitHub 先试直连、失败再走本机代理 `127.0.0.1:7890`；Gitee 走直连。
+
+单独推某一个：
+
+```bash
+git push origin main   # 只推 GitHub
+git push gitee main    # 只推 Gitee
+```
+
+凭据用 Windows 凭据管理器（仓库已配 `credential.helper=wincred`），不需要每次输 token。
+
+`Library/`、`Temp/`、`Logs/`、`UserSettings/` 已在 `.gitignore` 排除，提交体积约 4M。
