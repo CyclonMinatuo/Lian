@@ -16,6 +16,8 @@ push_github() {
     fi
     if timeout 4 curl -s -x http://127.0.0.1:7890 -o /dev/null https://github.com; then
         if GIT_TERMINAL_PROMPT=0 git -c credential.helper=wincred \
+            -c http.proxy=http://127.0.0.1:7890 \
+            -c http.https://github.com.proxy=http://127.0.0.1:7890 \
             push origin "$BRANCH" >/dev/null 2>&1; then
             echo "OK（代理）"; return
         fi
