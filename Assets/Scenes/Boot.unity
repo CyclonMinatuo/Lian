@@ -8317,10 +8317,10 @@ MonoBehaviour:
   normalScale: 1
   heavyScale: 1.15
   idleFrames:
-  - {fileID: 21300000, guid: e904383aada0dab49acb1e3b1fc21c32, type: 3}
-  - {fileID: 21300000, guid: f051023fd7960fb4c934d6f1a84abd2d, type: 3}
-  - {fileID: 21300000, guid: 07714a04918c779488c52e4e61fa27cc, type: 3}
-  - {fileID: 21300000, guid: c754e5690bcd73446ac4c64ed99773dc, type: 3}
+  - {fileID: 21300000, guid: 9a880d91242814c4ab115592378de8b1, type: 3}
+  - {fileID: 21300000, guid: 344ea08ead2f20a4295f69af269b3a9e, type: 3}
+  - {fileID: 21300000, guid: e242e4916729b8745b9f6a12702e4c24, type: 3}
+  - {fileID: 21300000, guid: d145482ecb8877f428d44e9dca360206, type: 3}
   walkRightFrames:
   - {fileID: 21300000, guid: 570289846ff3bf64391f54245b5d8438, type: 3}
   - {fileID: 21300000, guid: 75bba945b1ec23c4cb5831b1e686f794, type: 3}
@@ -8350,6 +8350,8 @@ MonoBehaviour:
   - {fileID: 21300000, guid: e582d02d47b699b4bba19b34e05f92f2, type: 3}
   - {fileID: 21300000, guid: 0ce51f6a9d00d5c49892aca6624c9515, type: 3}
   idleFps: 4
+  walkFps: 12
+  walkHold: 0.16
   lightLunge: 0.12
   heavyLunge: 0.22
   dodgeAlpha: 0.4
@@ -8429,7 +8431,7 @@ SpriteRenderer:
   m_Size: {x: 1.1863014, y: 1.5986302}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!1 &1798462675
