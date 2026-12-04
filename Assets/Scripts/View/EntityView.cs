@@ -27,8 +27,9 @@ public class EntityView : MonoBehaviour
     Vector3 _playerPos;
 
     // 玩家动画播放状态
-    int _walkFrame;
+    float _walkT;
     float _idleT;
+    float _lastMoveAt = -999f;
     Vector2Int _lastTile;
     bool _tileInit;
 
@@ -158,7 +159,8 @@ public class EntityView : MonoBehaviour
         else if (snap.PAct == LianNative.ST_PARRY) c = pv != null ? pv.parryColor : new Color(0.6f, 1f, 0.9f, 1f);
         _player.color = c;
 
-        // 动画帧：走路按"每走一格推进一帧"（与逻辑步频同步），待机按时间播呼吸
+        // 动画帧：走路按时间播（每格换帧会因逻辑 22 格/秒而抖成一片），
+        // 用"最近 walkHold 秒内移动过"判定走路状态，否则播待机呼吸。
         if (pv != null && pv.body != null)
         {
             int face = Mathf.Clamp(snap.PFace, 0, 3);
@@ -174,26 +176,27 @@ public class EntityView : MonoBehaviour
 
             if (moved > 0)
             {
-                if (hasWalk) _walkFrame = (_walkFrame + moved) % walk.Length;
+                _lastMoveAt = Time.time;
                 _idleT = 0f;
             }
-            else if (hasIdle)
-            {
-                _idleT += Time.deltaTime;
-            }
+
+            bool moving = Time.time - _lastMoveAt <= Mathf.Max(0.02f, pv.walkHold);
 
             Sprite sp = null;
             if (snap.PAct != LianNative.ST_IDLE)
             {
                 sp = hasWalk ? walk[0] : (hasIdle ? pv.idleFrames[0] : null);
             }
-            else if (moved > 0 && hasWalk)
+            else if (moving && hasWalk)
             {
-                sp = walk[_walkFrame % walk.Length];
+                _walkT += Time.deltaTime;
+                int idx = (int)(_walkT * Mathf.Max(1f, pv.walkFps)) % walk.Length;
+                sp = walk[idx];
             }
             else if (hasIdle)
             {
-                int idx = (int)(_idleT * pv.idleFps) % pv.idleFrames.Length;
+                _idleT += Time.deltaTime;
+                int idx = (int)(_idleT * Mathf.Max(0.2f, pv.idleFps)) % pv.idleFrames.Length;
                 sp = pv.idleFrames[idx];
             }
             else if (pv.facingSprites != null && pv.facingSprites.Length >= 4)

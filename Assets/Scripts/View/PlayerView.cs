@@ -36,6 +36,10 @@ public class PlayerView : MonoBehaviour
     public Sprite[] walkUpFrames = new Sprite[0];
     [Tooltip("待机呼吸每秒帧数")]
     [Min(0.2f)] public float idleFps = 4f;
+    [Tooltip("行走循环每秒帧数")]
+    [Min(1f)] public float walkFps = 12f;
+    [Tooltip("松手后继续播行走帧的时长（秒）")]
+    [Min(0f)] public float walkHold = 0.16f;
 
     public Sprite[] WalkSet(int face)
     {

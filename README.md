@@ -231,13 +231,17 @@ int  Lian_SnapshotSize(void);              // sizeof(LianSnapshot)
 | `Idle Frames` | 待机呼吸循环（4 帧） |
 | `Walk Right/Down/Left/Up Frames` | 四向行走循环（各 6 帧） |
 | `Idle Fps` | 待机呼吸速度，默认 4 帧/秒 |
+| `Walk Fps` | 行走循环速度，默认 12 帧/秒 |
+| `Walk Hold` | 松手后继续播行走帧的时长，默认 0.16 秒 |
 
 帧资源在 `Assets/Art/Sprites/Actions/`（28 张，PPU=145、pivot 底部中点）。
 
 播放规则：
-- **走路按格子推进**：每走一格 `_walkFrame + 1`，和逻辑步频同步（不是按时间播，避免 22 格/秒时动画跟不上）
+- **走路按时间播**：`Walk Fps` 控制迈步节奏；判断依据是「最近 `Walk Hold` 秒内位置变过」
 - **待机按时间播**：`Idle Fps` 控制呼吸节奏
 - 攻击/闪避/弹反/硬直时固定显示当前朝向的 `walk[0]`，不做额外动画
+
+> 为什么不是「每走一格换一帧」：逻辑每 45ms 走一格（22 格/秒），50fps 渲染下大部分帧位置没变。按格推进会导致 2/3 的帧被判成"没动"而回落到待机帧，视觉上就是走路动画几乎看不见。
 
 重新导入或换图：菜单 **Lian ▸ 5. 应用 Q 版动作帧**（会重设 PPU/过滤/pivot 并把引用填回 Boot.unity）。
 
