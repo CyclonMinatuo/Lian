@@ -1,0 +1,95 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98a6de4d826a2a24d97f0418f9076a59, type: 3}
+  m_Name: LianParams
+  m_EditorClassIdentifier: 
+  values:
+    tickMs: 45
+    hpMax: 100
+    stamMax: 100
+    memMax: 100
+    lightDmg: 12
+    heavyDmg: 26
+    lightCost: 10
+    heavyCost: 25
+    dodgeCost: 20
+    parryCost: 15
+    rewindCost: 20
+    rewindCostPassive: 35
+    rewindInv: 10
+    passiveInv: 12
+    stamRegen: 3
+    moveEvery: 1
+    moveSteps: 1
+    lightFrames: 3
+    lightHitFrame: 2
+    heavyFrames: 8
+    heavyHitFrame: 4
+    parryFrames: 6
+    dodgeFrames: 6
+    dodgeStepEvery: 3
+    dodgeInv: 6
+    staggerLight: 5
+    staggerHeavy: 10
+    parryStagger: 8
+    dollHp0: 24
+    dollHp1: 40
+    dollHp2: 30
+    dollHp3: 26
+    dollHp4: 260
+    blankEvery: 3
+    blankDmg: 6
+    blankCd: 10
+    rageRange: 6
+    rageWindup: 3
+    rageDashSteps: 4
+    rageDashDmg: 16
+    rageDashCd: 12
+    rageEvery: 4
+    rageMeleeDmg: 12
+    rageMeleeCd: 10
+    sorrowRange: 5
+    sorrowEvery: 10
+    sorrowProjDmg: 8
+    sorrowSlow: 8
+    sorrowCd: 9
+    fearEvery: 2
+    fearChasePercent: 66
+    fearDmg: 6
+    fearCd: 9
+    forgetEvery: 3
+    forgetDmg: 10
+    forgetCd: 10
+    forgetPhaseEvery: 14
+    forgetSummonCount: 2
+    forgetBurstDmg: 10
+    forgetTeleDmg: 10
+    forgetTeleMinDist: 3
+    forgetTeleTries: 10
+    projStepEvery: 3
+    projLife: 36
+    slowSkipMod: 2
+    corruptThHigh: 70
+    corruptThMid: 50
+    corruptThLow: 30
+    corruptPHigh: 0
+    corruptPMid: 18
+    corruptPLow: 38
+    corruptPvlow: 60
+    corruptAsciiPercent: 60
+    endingMemHigh: 60
+    endingMemMid: 40
+    clueMemory: 8
+    saneMemoryGain: 15
+    npcFullMemory: 70
+    msgT: 150
+  revision: 4

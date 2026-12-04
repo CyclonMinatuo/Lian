@@ -1,0 +1,283 @@
+using UnityEngine;
+
+/// <summary>
+/// 实体层：玩家、人偶、弹幕、血条。全部用占位 sprite 的对象池实现，
+/// 每帧从快照同步位置，并对位置做插值以获得 60fps 顺滑移动。
+/// </summary>
+public class EntityView : MonoBehaviour
+{
+    [Header("场景内实体（可在 Inspector 里换图 / 改色 / 改大小；留空则运行时自动生成）")]
+    public SpriteRenderer playerSprite;
+    [Tooltip("玩家对象上的 PlayerView；有它时外观/手感全部以 PlayerView 为准")]
+    public PlayerView playerView;
+
+    [Tooltip("人偶身体，长度固定 10")]
+    public SpriteRenderer[] dollSprites = new SpriteRenderer[LianNative.MAX_DOLLS];
+    [Tooltip("人偶血条底")]
+    public SpriteRenderer[] dollHpBgs = new SpriteRenderer[LianNative.MAX_DOLLS];
+    [Tooltip("人偶血条填充")]
+    public SpriteRenderer[] dollHpFills = new SpriteRenderer[LianNative.MAX_DOLLS];
+
+    [Tooltip("弹幕圆点，长度固定 32")]
+    public SpriteRenderer[] projSprites = new SpriteRenderer[LianNative.MAX_PROJ];
+
+    MapView _map;
+
+    SpriteRenderer _player;
+    Vector3 _playerPos;
+
+    // 玩家动画播放状态
+    int _walkFrame;
+    float _idleT;
+    Vector2Int _lastTile;
+    bool _tileInit;
+
+    class DollVis
+    {
+        public SpriteRenderer Body;
+        public SpriteRenderer HpBg;
+        public SpriteRenderer HpFill;
+        public DollView View;
+        public Vector3 Pos;
+        public bool Visible;
+    }
+
+    readonly DollVis[] _dolls = new DollVis[LianNative.MAX_DOLLS];
+    readonly SpriteRenderer[] _projs = new SpriteRenderer[LianNative.MAX_PROJ];
+    readonly Vector3[] _projPos = new Vector3[LianNative.MAX_PROJ];
+
+    const float HpBarW = 0.9f;
+    const float HpBarH = 0.12f;
+    // 血条统一用 1 世界单位的方块（Block sprite / PlaceholderArt.Square），按世界单位直接缩放
+
+    public void Build(MapView map)
+    {
+        _map = map;
+
+        _player = playerSprite != null ? playerSprite : NewSprite("Player", PlaceholderArt.Square, PlaceholderArt.Player, 20);
+        if (playerSprite == null) _player.transform.localScale = Vector3.one * 0.86f;
+
+        for (int i = 0; i < _dolls.Length; i++)
+        {
+            var v = new DollVis();
+            v.Body = Pick(dollSprites, i, "Doll" + i, PlaceholderArt.Square, Color.white, 10);
+            v.View = EnsureView<DollView>(v.Body);
+            if (v.Body.transform.localScale == Vector3.one) v.Body.transform.localScale = Vector3.one * 0.86f;
+            v.HpBg = Pick(dollHpBgs, i, "DollHpBg" + i, PlaceholderArt.Square, new Color(0.1f, 0.1f, 0.1f, 0.9f), 30);
+            v.HpFill = Pick(dollHpFills, i, "DollHpFill" + i, PlaceholderArt.Square, new Color(1f, 0.3f, 0.3f, 1f), 31);
+            v.View.hpBarBg = v.HpBg;
+            v.View.hpBarFill = v.HpFill;
+            if (v.HpBg.transform.localScale == Vector3.one) v.View.ApplyBar();
+            v.View.Apply();
+            v.Body.enabled = false;
+            v.HpBg.enabled = false;
+            v.HpFill.enabled = false;
+            _dolls[i] = v;
+        }
+
+        for (int i = 0; i < _projs.Length; i++)
+        {
+            var s = Pick(projSprites, i, "Proj" + i, PlaceholderArt.Circle, PlaceholderArt.Proj, 25);
+            var pv = EnsureView<ProjView>(s);
+            if (s.transform.localScale == Vector3.one) s.transform.localScale = Vector3.one * 0.34f;
+            pv.Apply();
+            s.enabled = false;
+            _projs[i] = s;
+        }
+    }
+
+    /// <summary>确保对象上有指定视图组件（没有就加一个）。</summary>
+    static T EnsureView<T>(SpriteRenderer sr) where T : EntitySpriteView
+    {
+        var v = sr.GetComponent<T>();
+        if (v == null) v = sr.gameObject.AddComponent<T>();
+        return v;
+    }
+
+    /// <summary>优先取场景里已摆好的对象，没有才新建。</summary>
+    SpriteRenderer Pick(SpriteRenderer[] arr, int i, string name, Sprite sprite, Color color, int order)
+    {
+        if (arr != null && i < arr.Length && arr[i] != null) return arr[i];
+        return NewSprite(name, sprite, color, order);
+    }
+
+    SpriteRenderer NewSprite(string name, Sprite sprite, Color color, int order)
+    {
+        var go = new GameObject(name);
+        go.transform.SetParent(transform, false);
+        var sr = go.AddComponent<SpriteRenderer>();
+        sr.sprite = sprite;
+        sr.color = color;
+        sr.sortingOrder = order;
+        return sr;
+    }
+
+    public void Refresh(LianSnapshot snap)
+    {
+        if (_map == null) return;
+        bool inGame = snap.State == LianNative.GS_CITY || snap.State == LianNative.GS_DUNGEON;
+        _player.enabled = inGame;
+        foreach (var d in _dolls) { if (d != null) d.Visible = false; }
+        foreach (var p in _projs) p.enabled = false;
+        if (!inGame) return;
+
+        UpdatePlayer(snap);
+        UpdateDolls(snap);
+        UpdateProjs(snap);
+    }
+
+    void UpdatePlayer(LianSnapshot snap)
+    {
+        Vector3 target = _map.TileToWorld(snap.PX, snap.PY);
+
+        PlayerView pv = playerView;
+
+        // 攻击前冲 / 闪避位移
+        if (snap.PAct == LianNative.ST_LIGHT || snap.PAct == LianNative.ST_HEAVY)
+        {
+            float push = snap.PAct == LianNative.ST_HEAVY
+                ? (pv != null ? pv.heavyLunge : 0.22f)
+                : (pv != null ? pv.lightLunge : 0.12f);
+            int f = snap.PFace;
+            target += new Vector3(LianNativeFdx(f), LianNativeFdy(f)) * push;
+        }
+
+        // 位置与逻辑格严格同步（不做插值）：插值会让视觉位置滞后逻辑位置约 1 格，
+        // 玩家看起来在离墙一格处停下，就是"未知空气墙"。逻辑是 45ms 一格，视觉也按格跳。
+        _playerPos = target;
+        _player.transform.position = _playerPos;
+
+        float scale = snap.PAct == LianNative.ST_HEAVY
+            ? (pv != null ? pv.heavyScale : 1.1f)
+            : (pv != null ? pv.normalScale : 0.86f);
+        _player.transform.localScale = Vector3.one * scale;
+
+        Color c = pv != null ? pv.normalColor : PlaceholderArt.Player;
+        if (snap.PAct == LianNative.ST_DODGE) c.a = pv != null ? pv.dodgeAlpha : 0.4f;
+        else if (snap.PInvT > 0 && (snap.Frame & 1) == 0) c = pv != null ? pv.hitFlashColor : Color.white;
+        else if (snap.PAct == LianNative.ST_PARRY) c = pv != null ? pv.parryColor : new Color(0.6f, 1f, 0.9f, 1f);
+        _player.color = c;
+
+        // 动画帧：走路按"每走一格推进一帧"（与逻辑步频同步），待机按时间播呼吸
+        if (pv != null && pv.body != null)
+        {
+            int face = Mathf.Clamp(snap.PFace, 0, 3);
+            Sprite[] walk = pv.WalkSet(face);
+            bool hasWalk = walk != null && walk.Length > 0;
+            bool hasIdle = pv.idleFrames != null && pv.idleFrames.Length > 0;
+
+            int moved = 0;
+            if (_tileInit)
+                moved = Mathf.Abs(snap.PX - _lastTile.x) + Mathf.Abs(snap.PY - _lastTile.y);
+            _tileInit = true;
+            _lastTile = new Vector2Int(snap.PX, snap.PY);
+
+            if (moved > 0)
+            {
+                if (hasWalk) _walkFrame = (_walkFrame + moved) % walk.Length;
+                _idleT = 0f;
+            }
+            else if (hasIdle)
+            {
+                _idleT += Time.deltaTime;
+            }
+
+            Sprite sp = null;
+            if (snap.PAct != LianNative.ST_IDLE)
+            {
+                sp = hasWalk ? walk[0] : (hasIdle ? pv.idleFrames[0] : null);
+            }
+            else if (moved > 0 && hasWalk)
+            {
+                sp = walk[_walkFrame % walk.Length];
+            }
+            else if (hasIdle)
+            {
+                int idx = (int)(_idleT * pv.idleFps) % pv.idleFrames.Length;
+                sp = pv.idleFrames[idx];
+            }
+            else if (pv.facingSprites != null && pv.facingSprites.Length >= 4)
+            {
+                sp = pv.facingSprites[face];
+            }
+
+            if (sp != null && pv.body.sprite != sp) pv.body.sprite = sp;
+        }
+
+        if (pv != null) pv.Refresh(snap);
+    }
+
+    void UpdateDolls(LianSnapshot snap)
+    {
+        for (int i = 0; i < LianNative.MAX_DOLLS && i < snap.DollActive.Length; i++)
+        {
+            var v = _dolls[i];
+            bool active = snap.DollActive[i] != 0;
+            if (!active)
+            {
+                v.Body.enabled = false;
+                v.HpBg.enabled = false;
+                v.HpFill.enabled = false;
+                continue;
+            }
+
+            Vector3 target = _map.TileToWorld(snap.DollX[i], snap.DollY[i]);
+            v.Pos = target;   // 与逻辑格同步，避免命中判定与视觉错位
+
+            bool boss = snap.DollKind[i] == LianNative.DK_FORGET;
+            var dv = v.View;
+            float size = boss ? 1.5f : (dv != null && dv.scale > 0f ? dv.scale : 0.84f);
+            Color c = dv != null ? dv.ColorFor(snap.DollKind[i]) : PlaceholderArt.DollColor(snap.DollKind[i]);
+            if (snap.DollAi[i] == 99) c = Color.Lerp(c, Color.white, 0.65f);   // 硬直
+            if (snap.DollSane[i] != 0) c = PlaceholderArt.Sane;
+
+            v.Body.enabled = true;
+            v.Body.transform.position = v.Pos;
+            v.Body.transform.localScale = Vector3.one * size;
+            v.Body.color = c;
+
+            int hpMax = Mathf.Max(1, snap.DollHpMax[i]);
+            float ratio = Mathf.Clamp01(snap.DollHp[i] / (float)hpMax);
+            Vector3 barPos = v.Pos + new Vector3(0f, boss ? 1.05f : 0.62f, 0f);
+            float barW = dv != null ? dv.hpBarWidth : HpBarW;
+            float barH = dv != null ? dv.hpBarHeight : HpBarH;
+            float thick = dv != null ? dv.hpBarFillThickness : 0.7f;
+            float w = boss ? barW * 2f : barW;
+
+            v.HpBg.enabled = true;
+            v.HpBg.transform.position = barPos;
+            v.HpBg.transform.localScale = new Vector3(w, barH, 1f);
+            if (dv != null) v.HpBg.color = dv.hpBarBgColor;
+
+            v.HpFill.enabled = true;
+            v.HpFill.color = boss
+                ? new Color(1f, 0.82f, 0.2f, 1f)
+                : (dv != null ? dv.hpBarFillColor : new Color(1f, 0.25f, 0.25f, 1f));
+            v.HpFill.transform.localScale = new Vector3(Mathf.Max(0.001f, w * ratio), barH * thick, 1f);
+            v.HpFill.transform.position = barPos + new Vector3(-w * (1f - ratio) * 0.5f, 0f, 0f);
+        }
+    }
+
+    void UpdateProjs(LianSnapshot snap)
+    {
+        for (int i = 0; i < LianNative.MAX_PROJ && i < snap.ProjActive.Length; i++)
+        {
+            if (snap.ProjActive[i] == 0) continue;
+            Vector3 target = _map.TileToWorld(snap.ProjX[i], snap.ProjY[i]);
+            _projPos[i] = target;
+            var s = _projs[i];
+            s.enabled = true;
+            s.transform.position = _projPos[i];
+        }
+    }
+
+    static float LianNativeFdx(int face)
+    {
+        switch (face) { case 0: return 1f; case 1: return 0f; case 2: return -1f; default: return 0f; }
+    }
+
+    static float LianNativeFdy(int face)
+    {
+        switch (face) { case 0: return 0f; case 1: return -1f; case 2: return 0f; default: return 1f; }
+    }
+}

@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1045 &1
+EditorBuildSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Scenes/Boot.unity
+    guid: 3405e58d226ec594d9e41a3825e310ae
+  - enabled: 1
+    path: Assets/Scenes/Game.unity
+    guid: 83060ad9e10abc04eb07148bc001dfe7
+  - enabled: 1
+    path: Assets/Scenes/Dungeon1.unity
+    guid: 3dd2c65a6ffb101439efa4a06126bf9a
+  - enabled: 1
+    path: Assets/Scenes/Dungeon2.unity
+    guid: cc8beda256bd6f24089ddf02b2a94ac7
+  - enabled: 1
+    path: Assets/Scenes/Dungeon3.unity
+    guid: 96c5359a0aaf58e4986e40e9fe1023fb
+  m_configObjects: {}
