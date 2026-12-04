@@ -35,6 +35,28 @@ public class DollView : EntitySpriteView
     [Tooltip("血条中间填充的相对高度（占条的百分比）")]
     [Range(0.2f, 1f)] public float hpBarFillThickness = 0.7f;
 
+    [Header("动作帧（留空则用色块）")]
+    public Sprite[] blankFrames;
+    public Sprite[] rageFrames;
+    public Sprite[] sorrowFrames;
+    public Sprite[] fearFrames;
+
+    [Tooltip("待机帧播放速度（帧/秒）")]
+    [Min(0.5f)] public float idleFps = 4f;
+
+    /// <summary>按 DollKind 取待机帧；没有素材的种类返回 null（退回色块）。</summary>
+    public Sprite[] FramesFor(int kind)
+    {
+        switch (kind)
+        {
+            case 0: return blankFrames;
+            case 1: return rageFrames;
+            case 2: return sorrowFrames;
+            case 3: return fearFrames;
+            default: return null;   // DK_FORGET 没有素材，继续用色块
+        }
+    }
+
     [Header("血条对象（留空则按名字找 DollHpBg{i} / DollHpFill{i}）")]
     public SpriteRenderer hpBarBg;
     public SpriteRenderer hpBarFill;

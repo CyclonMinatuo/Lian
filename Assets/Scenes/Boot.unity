@@ -353,6 +353,43 @@ MonoBehaviour:
   hpBarBgColor: {r: 0.1, g: 0.1, b: 0.1, a: 0.9}
   hpBarFillColor: {r: 1, g: 0.25, b: 0.25, a: 1}
   hpBarFillThickness: 0.7
+  blankFrames:
+  - {fileID: 21300000, guid: 312890a3d02721c4b8f5c6c38016afc7, type: 3}
+  - {fileID: 21300000, guid: 1996b0956404916499a6ad645d60b4f4, type: 3}
+  - {fileID: 21300000, guid: b333f91a2bdbe4a4cbdf1b9e45281e82, type: 3}
+  - {fileID: 21300000, guid: 3de4a0f5efaa2f44d99963da6d7f6b9f, type: 3}
+  - {fileID: 21300000, guid: b1639875f18d3be489c174e300c49ea6, type: 3}
+  - {fileID: 21300000, guid: cfb171671fe298c44b11fee13a17407a, type: 3}
+  - {fileID: 21300000, guid: 7a466aed8f258e74ebb283922f63609f, type: 3}
+  - {fileID: 21300000, guid: 5f5df08538867594ba1458847be93967, type: 3}
+  rageFrames:
+  - {fileID: 21300000, guid: 48e84c9e026751d4ca6842b8e44cea89, type: 3}
+  - {fileID: 21300000, guid: 76e5c0d4de87c4542bc0d7635759b067, type: 3}
+  - {fileID: 21300000, guid: a16ddd18d6aaadf4cbe3327513b6c897, type: 3}
+  - {fileID: 21300000, guid: e09c9109ab160b042b3d6b18d7a545d7, type: 3}
+  - {fileID: 21300000, guid: ee56562bf6a8d4140bddc5635571c6d0, type: 3}
+  - {fileID: 21300000, guid: 07fc5442cc5752246a2397d3b528127f, type: 3}
+  - {fileID: 21300000, guid: 2503cf9c546498345be85dcd1c984e24, type: 3}
+  - {fileID: 21300000, guid: f16ace87297a9214f92ede527e349df2, type: 3}
+  sorrowFrames:
+  - {fileID: 21300000, guid: 223870b36a8633e4fbb109f98f2f4de8, type: 3}
+  - {fileID: 21300000, guid: 9ab5e9cd13f38304096c6aa032c650ea, type: 3}
+  - {fileID: 21300000, guid: 4e05bf9b7bbbc8144b4f635d6506cc3f, type: 3}
+  - {fileID: 21300000, guid: 42b13015be8265e4c82d66dc30f8c99a, type: 3}
+  - {fileID: 21300000, guid: 065992aabe2f6ce46854e6941cd00fd4, type: 3}
+  - {fileID: 21300000, guid: 64219e076b12f1c4cb12df50745613a2, type: 3}
+  - {fileID: 21300000, guid: 53baa230b79020c4a8a011f4b241aa33, type: 3}
+  - {fileID: 21300000, guid: 680952a3409f7544c87af09f65649f64, type: 3}
+  fearFrames:
+  - {fileID: 21300000, guid: 1a34fd9fa9fb6de43a229850d7f1588e, type: 3}
+  - {fileID: 21300000, guid: f9554e0e75fb7ad4691830818a55d072, type: 3}
+  - {fileID: 21300000, guid: cbb401f57cc084c4db0b7919ce2d17e7, type: 3}
+  - {fileID: 21300000, guid: 59b4fbe631095e544971304c8c498b4f, type: 3}
+  - {fileID: 21300000, guid: 770c8854449c4f946a3fc4758ee70866, type: 3}
+  - {fileID: 21300000, guid: 280defe437551fa43904622713e5a5df, type: 3}
+  - {fileID: 21300000, guid: 6875fd6a0f9ff5141a53dfd77fc106f5, type: 3}
+  - {fileID: 21300000, guid: 14e0e47ad8243c3488d915e6a97f2f04, type: 3}
+  idleFps: 4
   hpBarBg: {fileID: 0}
   hpBarFill: {fileID: 0}
 --- !u!4 &93195356
@@ -1581,6 +1618,43 @@ MonoBehaviour:
   hpBarBgColor: {r: 0.1, g: 0.1, b: 0.1, a: 0.9}
   hpBarFillColor: {r: 1, g: 0.25, b: 0.25, a: 1}
   hpBarFillThickness: 0.7
+  blankFrames:
+  - {fileID: 21300000, guid: 312890a3d02721c4b8f5c6c38016afc7, type: 3}
+  - {fileID: 21300000, guid: 1996b0956404916499a6ad645d60b4f4, type: 3}
+  - {fileID: 21300000, guid: b333f91a2bdbe4a4cbdf1b9e45281e82, type: 3}
+  - {fileID: 21300000, guid: 3de4a0f5efaa2f44d99963da6d7f6b9f, type: 3}
+  - {fileID: 21300000, guid: b1639875f18d3be489c174e300c49ea6, type: 3}
+  - {fileID: 21300000, guid: cfb171671fe298c44b11fee13a17407a, type: 3}
+  - {fileID: 21300000, guid: 7a466aed8f258e74ebb283922f63609f, type: 3}
+  - {fileID: 21300000, guid: 5f5df08538867594ba1458847be93967, type: 3}
+  rageFrames:
+  - {fileID: 21300000, guid: 48e84c9e026751d4ca6842b8e44cea89, type: 3}
+  - {fileID: 21300000, guid: 76e5c0d4de87c4542bc0d7635759b067, type: 3}
+  - {fileID: 21300000, guid: a16ddd18d6aaadf4cbe3327513b6c897, type: 3}
+  - {fileID: 21300000, guid: e09c9109ab160b042b3d6b18d7a545d7, type: 3}
+  - {fileID: 21300000, guid: ee56562bf6a8d4140bddc5635571c6d0, type: 3}
+  - {fileID: 21300000, guid: 07fc5442cc5752246a2397d3b528127f, type: 3}
+  - {fileID: 21300000, guid: 2503cf9c546498345be85dcd1c984e24, type: 3}
+  - {fileID: 21300000, guid: f16ace87297a9214f92ede527e349df2, type: 3}
+  sorrowFrames:
+  - {fileID: 21300000, guid: 223870b36a8633e4fbb109f98f2f4de8, type: 3}
+  - {fileID: 21300000, guid: 9ab5e9cd13f38304096c6aa032c650ea, type: 3}
+  - {fileID: 21300000, guid: 4e05bf9b7bbbc8144b4f635d6506cc3f, type: 3}
+  - {fileID: 21300000, guid: 42b13015be8265e4c82d66dc30f8c99a, type: 3}
+  - {fileID: 21300000, guid: 065992aabe2f6ce46854e6941cd00fd4, type: 3}
+  - {fileID: 21300000, guid: 64219e076b12f1c4cb12df50745613a2, type: 3}
+  - {fileID: 21300000, guid: 53baa230b79020c4a8a011f4b241aa33, type: 3}
+  - {fileID: 21300000, guid: 680952a3409f7544c87af09f65649f64, type: 3}
+  fearFrames:
+  - {fileID: 21300000, guid: 1a34fd9fa9fb6de43a229850d7f1588e, type: 3}
+  - {fileID: 21300000, guid: f9554e0e75fb7ad4691830818a55d072, type: 3}
+  - {fileID: 21300000, guid: cbb401f57cc084c4db0b7919ce2d17e7, type: 3}
+  - {fileID: 21300000, guid: 59b4fbe631095e544971304c8c498b4f, type: 3}
+  - {fileID: 21300000, guid: 770c8854449c4f946a3fc4758ee70866, type: 3}
+  - {fileID: 21300000, guid: 280defe437551fa43904622713e5a5df, type: 3}
+  - {fileID: 21300000, guid: 6875fd6a0f9ff5141a53dfd77fc106f5, type: 3}
+  - {fileID: 21300000, guid: 14e0e47ad8243c3488d915e6a97f2f04, type: 3}
+  idleFps: 4
   hpBarBg: {fileID: 0}
   hpBarFill: {fileID: 0}
 --- !u!4 &310570158
@@ -2688,6 +2762,43 @@ MonoBehaviour:
   hpBarBgColor: {r: 0.1, g: 0.1, b: 0.1, a: 0.9}
   hpBarFillColor: {r: 1, g: 0.25, b: 0.25, a: 1}
   hpBarFillThickness: 0.7
+  blankFrames:
+  - {fileID: 21300000, guid: 312890a3d02721c4b8f5c6c38016afc7, type: 3}
+  - {fileID: 21300000, guid: 1996b0956404916499a6ad645d60b4f4, type: 3}
+  - {fileID: 21300000, guid: b333f91a2bdbe4a4cbdf1b9e45281e82, type: 3}
+  - {fileID: 21300000, guid: 3de4a0f5efaa2f44d99963da6d7f6b9f, type: 3}
+  - {fileID: 21300000, guid: b1639875f18d3be489c174e300c49ea6, type: 3}
+  - {fileID: 21300000, guid: cfb171671fe298c44b11fee13a17407a, type: 3}
+  - {fileID: 21300000, guid: 7a466aed8f258e74ebb283922f63609f, type: 3}
+  - {fileID: 21300000, guid: 5f5df08538867594ba1458847be93967, type: 3}
+  rageFrames:
+  - {fileID: 21300000, guid: 48e84c9e026751d4ca6842b8e44cea89, type: 3}
+  - {fileID: 21300000, guid: 76e5c0d4de87c4542bc0d7635759b067, type: 3}
+  - {fileID: 21300000, guid: a16ddd18d6aaadf4cbe3327513b6c897, type: 3}
+  - {fileID: 21300000, guid: e09c9109ab160b042b3d6b18d7a545d7, type: 3}
+  - {fileID: 21300000, guid: ee56562bf6a8d4140bddc5635571c6d0, type: 3}
+  - {fileID: 21300000, guid: 07fc5442cc5752246a2397d3b528127f, type: 3}
+  - {fileID: 21300000, guid: 2503cf9c546498345be85dcd1c984e24, type: 3}
+  - {fileID: 21300000, guid: f16ace87297a9214f92ede527e349df2, type: 3}
+  sorrowFrames:
+  - {fileID: 21300000, guid: 223870b36a8633e4fbb109f98f2f4de8, type: 3}
+  - {fileID: 21300000, guid: 9ab5e9cd13f38304096c6aa032c650ea, type: 3}
+  - {fileID: 21300000, guid: 4e05bf9b7bbbc8144b4f635d6506cc3f, type: 3}
+  - {fileID: 21300000, guid: 42b13015be8265e4c82d66dc30f8c99a, type: 3}
+  - {fileID: 21300000, guid: 065992aabe2f6ce46854e6941cd00fd4, type: 3}
+  - {fileID: 21300000, guid: 64219e076b12f1c4cb12df50745613a2, type: 3}
+  - {fileID: 21300000, guid: 53baa230b79020c4a8a011f4b241aa33, type: 3}
+  - {fileID: 21300000, guid: 680952a3409f7544c87af09f65649f64, type: 3}
+  fearFrames:
+  - {fileID: 21300000, guid: 1a34fd9fa9fb6de43a229850d7f1588e, type: 3}
+  - {fileID: 21300000, guid: f9554e0e75fb7ad4691830818a55d072, type: 3}
+  - {fileID: 21300000, guid: cbb401f57cc084c4db0b7919ce2d17e7, type: 3}
+  - {fileID: 21300000, guid: 59b4fbe631095e544971304c8c498b4f, type: 3}
+  - {fileID: 21300000, guid: 770c8854449c4f946a3fc4758ee70866, type: 3}
+  - {fileID: 21300000, guid: 280defe437551fa43904622713e5a5df, type: 3}
+  - {fileID: 21300000, guid: 6875fd6a0f9ff5141a53dfd77fc106f5, type: 3}
+  - {fileID: 21300000, guid: 14e0e47ad8243c3488d915e6a97f2f04, type: 3}
+  idleFps: 4
   hpBarBg: {fileID: 0}
   hpBarFill: {fileID: 0}
 --- !u!4 &559861834
@@ -3202,6 +3313,43 @@ MonoBehaviour:
   hpBarBgColor: {r: 0.1, g: 0.1, b: 0.1, a: 0.9}
   hpBarFillColor: {r: 1, g: 0.25, b: 0.25, a: 1}
   hpBarFillThickness: 0.7
+  blankFrames:
+  - {fileID: 21300000, guid: 312890a3d02721c4b8f5c6c38016afc7, type: 3}
+  - {fileID: 21300000, guid: 1996b0956404916499a6ad645d60b4f4, type: 3}
+  - {fileID: 21300000, guid: b333f91a2bdbe4a4cbdf1b9e45281e82, type: 3}
+  - {fileID: 21300000, guid: 3de4a0f5efaa2f44d99963da6d7f6b9f, type: 3}
+  - {fileID: 21300000, guid: b1639875f18d3be489c174e300c49ea6, type: 3}
+  - {fileID: 21300000, guid: cfb171671fe298c44b11fee13a17407a, type: 3}
+  - {fileID: 21300000, guid: 7a466aed8f258e74ebb283922f63609f, type: 3}
+  - {fileID: 21300000, guid: 5f5df08538867594ba1458847be93967, type: 3}
+  rageFrames:
+  - {fileID: 21300000, guid: 48e84c9e026751d4ca6842b8e44cea89, type: 3}
+  - {fileID: 21300000, guid: 76e5c0d4de87c4542bc0d7635759b067, type: 3}
+  - {fileID: 21300000, guid: a16ddd18d6aaadf4cbe3327513b6c897, type: 3}
+  - {fileID: 21300000, guid: e09c9109ab160b042b3d6b18d7a545d7, type: 3}
+  - {fileID: 21300000, guid: ee56562bf6a8d4140bddc5635571c6d0, type: 3}
+  - {fileID: 21300000, guid: 07fc5442cc5752246a2397d3b528127f, type: 3}
+  - {fileID: 21300000, guid: 2503cf9c546498345be85dcd1c984e24, type: 3}
+  - {fileID: 21300000, guid: f16ace87297a9214f92ede527e349df2, type: 3}
+  sorrowFrames:
+  - {fileID: 21300000, guid: 223870b36a8633e4fbb109f98f2f4de8, type: 3}
+  - {fileID: 21300000, guid: 9ab5e9cd13f38304096c6aa032c650ea, type: 3}
+  - {fileID: 21300000, guid: 4e05bf9b7bbbc8144b4f635d6506cc3f, type: 3}
+  - {fileID: 21300000, guid: 42b13015be8265e4c82d66dc30f8c99a, type: 3}
+  - {fileID: 21300000, guid: 065992aabe2f6ce46854e6941cd00fd4, type: 3}
+  - {fileID: 21300000, guid: 64219e076b12f1c4cb12df50745613a2, type: 3}
+  - {fileID: 21300000, guid: 53baa230b79020c4a8a011f4b241aa33, type: 3}
+  - {fileID: 21300000, guid: 680952a3409f7544c87af09f65649f64, type: 3}
+  fearFrames:
+  - {fileID: 21300000, guid: 1a34fd9fa9fb6de43a229850d7f1588e, type: 3}
+  - {fileID: 21300000, guid: f9554e0e75fb7ad4691830818a55d072, type: 3}
+  - {fileID: 21300000, guid: cbb401f57cc084c4db0b7919ce2d17e7, type: 3}
+  - {fileID: 21300000, guid: 59b4fbe631095e544971304c8c498b4f, type: 3}
+  - {fileID: 21300000, guid: 770c8854449c4f946a3fc4758ee70866, type: 3}
+  - {fileID: 21300000, guid: 280defe437551fa43904622713e5a5df, type: 3}
+  - {fileID: 21300000, guid: 6875fd6a0f9ff5141a53dfd77fc106f5, type: 3}
+  - {fileID: 21300000, guid: 14e0e47ad8243c3488d915e6a97f2f04, type: 3}
+  idleFps: 4
   hpBarBg: {fileID: 0}
   hpBarFill: {fileID: 0}
 --- !u!4 &607950710
@@ -3458,6 +3606,43 @@ MonoBehaviour:
   hpBarBgColor: {r: 0.1, g: 0.1, b: 0.1, a: 0.9}
   hpBarFillColor: {r: 1, g: 0.25, b: 0.25, a: 1}
   hpBarFillThickness: 0.7
+  blankFrames:
+  - {fileID: 21300000, guid: 312890a3d02721c4b8f5c6c38016afc7, type: 3}
+  - {fileID: 21300000, guid: 1996b0956404916499a6ad645d60b4f4, type: 3}
+  - {fileID: 21300000, guid: b333f91a2bdbe4a4cbdf1b9e45281e82, type: 3}
+  - {fileID: 21300000, guid: 3de4a0f5efaa2f44d99963da6d7f6b9f, type: 3}
+  - {fileID: 21300000, guid: b1639875f18d3be489c174e300c49ea6, type: 3}
+  - {fileID: 21300000, guid: cfb171671fe298c44b11fee13a17407a, type: 3}
+  - {fileID: 21300000, guid: 7a466aed8f258e74ebb283922f63609f, type: 3}
+  - {fileID: 21300000, guid: 5f5df08538867594ba1458847be93967, type: 3}
+  rageFrames:
+  - {fileID: 21300000, guid: 48e84c9e026751d4ca6842b8e44cea89, type: 3}
+  - {fileID: 21300000, guid: 76e5c0d4de87c4542bc0d7635759b067, type: 3}
+  - {fileID: 21300000, guid: a16ddd18d6aaadf4cbe3327513b6c897, type: 3}
+  - {fileID: 21300000, guid: e09c9109ab160b042b3d6b18d7a545d7, type: 3}
+  - {fileID: 21300000, guid: ee56562bf6a8d4140bddc5635571c6d0, type: 3}
+  - {fileID: 21300000, guid: 07fc5442cc5752246a2397d3b528127f, type: 3}
+  - {fileID: 21300000, guid: 2503cf9c546498345be85dcd1c984e24, type: 3}
+  - {fileID: 21300000, guid: f16ace87297a9214f92ede527e349df2, type: 3}
+  sorrowFrames:
+  - {fileID: 21300000, guid: 223870b36a8633e4fbb109f98f2f4de8, type: 3}
+  - {fileID: 21300000, guid: 9ab5e9cd13f38304096c6aa032c650ea, type: 3}
+  - {fileID: 21300000, guid: 4e05bf9b7bbbc8144b4f635d6506cc3f, type: 3}
+  - {fileID: 21300000, guid: 42b13015be8265e4c82d66dc30f8c99a, type: 3}
+  - {fileID: 21300000, guid: 065992aabe2f6ce46854e6941cd00fd4, type: 3}
+  - {fileID: 21300000, guid: 64219e076b12f1c4cb12df50745613a2, type: 3}
+  - {fileID: 21300000, guid: 53baa230b79020c4a8a011f4b241aa33, type: 3}
+  - {fileID: 21300000, guid: 680952a3409f7544c87af09f65649f64, type: 3}
+  fearFrames:
+  - {fileID: 21300000, guid: 1a34fd9fa9fb6de43a229850d7f1588e, type: 3}
+  - {fileID: 21300000, guid: f9554e0e75fb7ad4691830818a55d072, type: 3}
+  - {fileID: 21300000, guid: cbb401f57cc084c4db0b7919ce2d17e7, type: 3}
+  - {fileID: 21300000, guid: 59b4fbe631095e544971304c8c498b4f, type: 3}
+  - {fileID: 21300000, guid: 770c8854449c4f946a3fc4758ee70866, type: 3}
+  - {fileID: 21300000, guid: 280defe437551fa43904622713e5a5df, type: 3}
+  - {fileID: 21300000, guid: 6875fd6a0f9ff5141a53dfd77fc106f5, type: 3}
+  - {fileID: 21300000, guid: 14e0e47ad8243c3488d915e6a97f2f04, type: 3}
+  idleFps: 4
   hpBarBg: {fileID: 0}
   hpBarFill: {fileID: 0}
 --- !u!4 &648068064
@@ -4165,6 +4350,43 @@ MonoBehaviour:
   hpBarBgColor: {r: 0.1, g: 0.1, b: 0.1, a: 0.9}
   hpBarFillColor: {r: 1, g: 0.25, b: 0.25, a: 1}
   hpBarFillThickness: 0.7
+  blankFrames:
+  - {fileID: 21300000, guid: 312890a3d02721c4b8f5c6c38016afc7, type: 3}
+  - {fileID: 21300000, guid: 1996b0956404916499a6ad645d60b4f4, type: 3}
+  - {fileID: 21300000, guid: b333f91a2bdbe4a4cbdf1b9e45281e82, type: 3}
+  - {fileID: 21300000, guid: 3de4a0f5efaa2f44d99963da6d7f6b9f, type: 3}
+  - {fileID: 21300000, guid: b1639875f18d3be489c174e300c49ea6, type: 3}
+  - {fileID: 21300000, guid: cfb171671fe298c44b11fee13a17407a, type: 3}
+  - {fileID: 21300000, guid: 7a466aed8f258e74ebb283922f63609f, type: 3}
+  - {fileID: 21300000, guid: 5f5df08538867594ba1458847be93967, type: 3}
+  rageFrames:
+  - {fileID: 21300000, guid: 48e84c9e026751d4ca6842b8e44cea89, type: 3}
+  - {fileID: 21300000, guid: 76e5c0d4de87c4542bc0d7635759b067, type: 3}
+  - {fileID: 21300000, guid: a16ddd18d6aaadf4cbe3327513b6c897, type: 3}
+  - {fileID: 21300000, guid: e09c9109ab160b042b3d6b18d7a545d7, type: 3}
+  - {fileID: 21300000, guid: ee56562bf6a8d4140bddc5635571c6d0, type: 3}
+  - {fileID: 21300000, guid: 07fc5442cc5752246a2397d3b528127f, type: 3}
+  - {fileID: 21300000, guid: 2503cf9c546498345be85dcd1c984e24, type: 3}
+  - {fileID: 21300000, guid: f16ace87297a9214f92ede527e349df2, type: 3}
+  sorrowFrames:
+  - {fileID: 21300000, guid: 223870b36a8633e4fbb109f98f2f4de8, type: 3}
+  - {fileID: 21300000, guid: 9ab5e9cd13f38304096c6aa032c650ea, type: 3}
+  - {fileID: 21300000, guid: 4e05bf9b7bbbc8144b4f635d6506cc3f, type: 3}
+  - {fileID: 21300000, guid: 42b13015be8265e4c82d66dc30f8c99a, type: 3}
+  - {fileID: 21300000, guid: 065992aabe2f6ce46854e6941cd00fd4, type: 3}
+  - {fileID: 21300000, guid: 64219e076b12f1c4cb12df50745613a2, type: 3}
+  - {fileID: 21300000, guid: 53baa230b79020c4a8a011f4b241aa33, type: 3}
+  - {fileID: 21300000, guid: 680952a3409f7544c87af09f65649f64, type: 3}
+  fearFrames:
+  - {fileID: 21300000, guid: 1a34fd9fa9fb6de43a229850d7f1588e, type: 3}
+  - {fileID: 21300000, guid: f9554e0e75fb7ad4691830818a55d072, type: 3}
+  - {fileID: 21300000, guid: cbb401f57cc084c4db0b7919ce2d17e7, type: 3}
+  - {fileID: 21300000, guid: 59b4fbe631095e544971304c8c498b4f, type: 3}
+  - {fileID: 21300000, guid: 770c8854449c4f946a3fc4758ee70866, type: 3}
+  - {fileID: 21300000, guid: 280defe437551fa43904622713e5a5df, type: 3}
+  - {fileID: 21300000, guid: 6875fd6a0f9ff5141a53dfd77fc106f5, type: 3}
+  - {fileID: 21300000, guid: 14e0e47ad8243c3488d915e6a97f2f04, type: 3}
+  idleFps: 4
   hpBarBg: {fileID: 0}
   hpBarFill: {fileID: 0}
 --- !u!4 &829165058
@@ -6847,6 +7069,43 @@ MonoBehaviour:
   hpBarBgColor: {r: 0.1, g: 0.1, b: 0.1, a: 0.9}
   hpBarFillColor: {r: 1, g: 0.25, b: 0.25, a: 1}
   hpBarFillThickness: 0.7
+  blankFrames:
+  - {fileID: 21300000, guid: 312890a3d02721c4b8f5c6c38016afc7, type: 3}
+  - {fileID: 21300000, guid: 1996b0956404916499a6ad645d60b4f4, type: 3}
+  - {fileID: 21300000, guid: b333f91a2bdbe4a4cbdf1b9e45281e82, type: 3}
+  - {fileID: 21300000, guid: 3de4a0f5efaa2f44d99963da6d7f6b9f, type: 3}
+  - {fileID: 21300000, guid: b1639875f18d3be489c174e300c49ea6, type: 3}
+  - {fileID: 21300000, guid: cfb171671fe298c44b11fee13a17407a, type: 3}
+  - {fileID: 21300000, guid: 7a466aed8f258e74ebb283922f63609f, type: 3}
+  - {fileID: 21300000, guid: 5f5df08538867594ba1458847be93967, type: 3}
+  rageFrames:
+  - {fileID: 21300000, guid: 48e84c9e026751d4ca6842b8e44cea89, type: 3}
+  - {fileID: 21300000, guid: 76e5c0d4de87c4542bc0d7635759b067, type: 3}
+  - {fileID: 21300000, guid: a16ddd18d6aaadf4cbe3327513b6c897, type: 3}
+  - {fileID: 21300000, guid: e09c9109ab160b042b3d6b18d7a545d7, type: 3}
+  - {fileID: 21300000, guid: ee56562bf6a8d4140bddc5635571c6d0, type: 3}
+  - {fileID: 21300000, guid: 07fc5442cc5752246a2397d3b528127f, type: 3}
+  - {fileID: 21300000, guid: 2503cf9c546498345be85dcd1c984e24, type: 3}
+  - {fileID: 21300000, guid: f16ace87297a9214f92ede527e349df2, type: 3}
+  sorrowFrames:
+  - {fileID: 21300000, guid: 223870b36a8633e4fbb109f98f2f4de8, type: 3}
+  - {fileID: 21300000, guid: 9ab5e9cd13f38304096c6aa032c650ea, type: 3}
+  - {fileID: 21300000, guid: 4e05bf9b7bbbc8144b4f635d6506cc3f, type: 3}
+  - {fileID: 21300000, guid: 42b13015be8265e4c82d66dc30f8c99a, type: 3}
+  - {fileID: 21300000, guid: 065992aabe2f6ce46854e6941cd00fd4, type: 3}
+  - {fileID: 21300000, guid: 64219e076b12f1c4cb12df50745613a2, type: 3}
+  - {fileID: 21300000, guid: 53baa230b79020c4a8a011f4b241aa33, type: 3}
+  - {fileID: 21300000, guid: 680952a3409f7544c87af09f65649f64, type: 3}
+  fearFrames:
+  - {fileID: 21300000, guid: 1a34fd9fa9fb6de43a229850d7f1588e, type: 3}
+  - {fileID: 21300000, guid: f9554e0e75fb7ad4691830818a55d072, type: 3}
+  - {fileID: 21300000, guid: cbb401f57cc084c4db0b7919ce2d17e7, type: 3}
+  - {fileID: 21300000, guid: 59b4fbe631095e544971304c8c498b4f, type: 3}
+  - {fileID: 21300000, guid: 770c8854449c4f946a3fc4758ee70866, type: 3}
+  - {fileID: 21300000, guid: 280defe437551fa43904622713e5a5df, type: 3}
+  - {fileID: 21300000, guid: 6875fd6a0f9ff5141a53dfd77fc106f5, type: 3}
+  - {fileID: 21300000, guid: 14e0e47ad8243c3488d915e6a97f2f04, type: 3}
+  idleFps: 4
   hpBarBg: {fileID: 0}
   hpBarFill: {fileID: 0}
 --- !u!4 &1414001237
@@ -7267,6 +7526,43 @@ MonoBehaviour:
   hpBarBgColor: {r: 0.1, g: 0.1, b: 0.1, a: 0.9}
   hpBarFillColor: {r: 1, g: 0.25, b: 0.25, a: 1}
   hpBarFillThickness: 0.7
+  blankFrames:
+  - {fileID: 21300000, guid: 312890a3d02721c4b8f5c6c38016afc7, type: 3}
+  - {fileID: 21300000, guid: 1996b0956404916499a6ad645d60b4f4, type: 3}
+  - {fileID: 21300000, guid: b333f91a2bdbe4a4cbdf1b9e45281e82, type: 3}
+  - {fileID: 21300000, guid: 3de4a0f5efaa2f44d99963da6d7f6b9f, type: 3}
+  - {fileID: 21300000, guid: b1639875f18d3be489c174e300c49ea6, type: 3}
+  - {fileID: 21300000, guid: cfb171671fe298c44b11fee13a17407a, type: 3}
+  - {fileID: 21300000, guid: 7a466aed8f258e74ebb283922f63609f, type: 3}
+  - {fileID: 21300000, guid: 5f5df08538867594ba1458847be93967, type: 3}
+  rageFrames:
+  - {fileID: 21300000, guid: 48e84c9e026751d4ca6842b8e44cea89, type: 3}
+  - {fileID: 21300000, guid: 76e5c0d4de87c4542bc0d7635759b067, type: 3}
+  - {fileID: 21300000, guid: a16ddd18d6aaadf4cbe3327513b6c897, type: 3}
+  - {fileID: 21300000, guid: e09c9109ab160b042b3d6b18d7a545d7, type: 3}
+  - {fileID: 21300000, guid: ee56562bf6a8d4140bddc5635571c6d0, type: 3}
+  - {fileID: 21300000, guid: 07fc5442cc5752246a2397d3b528127f, type: 3}
+  - {fileID: 21300000, guid: 2503cf9c546498345be85dcd1c984e24, type: 3}
+  - {fileID: 21300000, guid: f16ace87297a9214f92ede527e349df2, type: 3}
+  sorrowFrames:
+  - {fileID: 21300000, guid: 223870b36a8633e4fbb109f98f2f4de8, type: 3}
+  - {fileID: 21300000, guid: 9ab5e9cd13f38304096c6aa032c650ea, type: 3}
+  - {fileID: 21300000, guid: 4e05bf9b7bbbc8144b4f635d6506cc3f, type: 3}
+  - {fileID: 21300000, guid: 42b13015be8265e4c82d66dc30f8c99a, type: 3}
+  - {fileID: 21300000, guid: 065992aabe2f6ce46854e6941cd00fd4, type: 3}
+  - {fileID: 21300000, guid: 64219e076b12f1c4cb12df50745613a2, type: 3}
+  - {fileID: 21300000, guid: 53baa230b79020c4a8a011f4b241aa33, type: 3}
+  - {fileID: 21300000, guid: 680952a3409f7544c87af09f65649f64, type: 3}
+  fearFrames:
+  - {fileID: 21300000, guid: 1a34fd9fa9fb6de43a229850d7f1588e, type: 3}
+  - {fileID: 21300000, guid: f9554e0e75fb7ad4691830818a55d072, type: 3}
+  - {fileID: 21300000, guid: cbb401f57cc084c4db0b7919ce2d17e7, type: 3}
+  - {fileID: 21300000, guid: 59b4fbe631095e544971304c8c498b4f, type: 3}
+  - {fileID: 21300000, guid: 770c8854449c4f946a3fc4758ee70866, type: 3}
+  - {fileID: 21300000, guid: 280defe437551fa43904622713e5a5df, type: 3}
+  - {fileID: 21300000, guid: 6875fd6a0f9ff5141a53dfd77fc106f5, type: 3}
+  - {fileID: 21300000, guid: 14e0e47ad8243c3488d915e6a97f2f04, type: 3}
+  idleFps: 4
   hpBarBg: {fileID: 0}
   hpBarFill: {fileID: 0}
 --- !u!4 &1523753368
@@ -7859,6 +8155,43 @@ MonoBehaviour:
   hpBarBgColor: {r: 0.1, g: 0.1, b: 0.1, a: 0.9}
   hpBarFillColor: {r: 1, g: 0.25, b: 0.25, a: 1}
   hpBarFillThickness: 0.7
+  blankFrames:
+  - {fileID: 21300000, guid: 312890a3d02721c4b8f5c6c38016afc7, type: 3}
+  - {fileID: 21300000, guid: 1996b0956404916499a6ad645d60b4f4, type: 3}
+  - {fileID: 21300000, guid: b333f91a2bdbe4a4cbdf1b9e45281e82, type: 3}
+  - {fileID: 21300000, guid: 3de4a0f5efaa2f44d99963da6d7f6b9f, type: 3}
+  - {fileID: 21300000, guid: b1639875f18d3be489c174e300c49ea6, type: 3}
+  - {fileID: 21300000, guid: cfb171671fe298c44b11fee13a17407a, type: 3}
+  - {fileID: 21300000, guid: 7a466aed8f258e74ebb283922f63609f, type: 3}
+  - {fileID: 21300000, guid: 5f5df08538867594ba1458847be93967, type: 3}
+  rageFrames:
+  - {fileID: 21300000, guid: 48e84c9e026751d4ca6842b8e44cea89, type: 3}
+  - {fileID: 21300000, guid: 76e5c0d4de87c4542bc0d7635759b067, type: 3}
+  - {fileID: 21300000, guid: a16ddd18d6aaadf4cbe3327513b6c897, type: 3}
+  - {fileID: 21300000, guid: e09c9109ab160b042b3d6b18d7a545d7, type: 3}
+  - {fileID: 21300000, guid: ee56562bf6a8d4140bddc5635571c6d0, type: 3}
+  - {fileID: 21300000, guid: 07fc5442cc5752246a2397d3b528127f, type: 3}
+  - {fileID: 21300000, guid: 2503cf9c546498345be85dcd1c984e24, type: 3}
+  - {fileID: 21300000, guid: f16ace87297a9214f92ede527e349df2, type: 3}
+  sorrowFrames:
+  - {fileID: 21300000, guid: 223870b36a8633e4fbb109f98f2f4de8, type: 3}
+  - {fileID: 21300000, guid: 9ab5e9cd13f38304096c6aa032c650ea, type: 3}
+  - {fileID: 21300000, guid: 4e05bf9b7bbbc8144b4f635d6506cc3f, type: 3}
+  - {fileID: 21300000, guid: 42b13015be8265e4c82d66dc30f8c99a, type: 3}
+  - {fileID: 21300000, guid: 065992aabe2f6ce46854e6941cd00fd4, type: 3}
+  - {fileID: 21300000, guid: 64219e076b12f1c4cb12df50745613a2, type: 3}
+  - {fileID: 21300000, guid: 53baa230b79020c4a8a011f4b241aa33, type: 3}
+  - {fileID: 21300000, guid: 680952a3409f7544c87af09f65649f64, type: 3}
+  fearFrames:
+  - {fileID: 21300000, guid: 1a34fd9fa9fb6de43a229850d7f1588e, type: 3}
+  - {fileID: 21300000, guid: f9554e0e75fb7ad4691830818a55d072, type: 3}
+  - {fileID: 21300000, guid: cbb401f57cc084c4db0b7919ce2d17e7, type: 3}
+  - {fileID: 21300000, guid: 59b4fbe631095e544971304c8c498b4f, type: 3}
+  - {fileID: 21300000, guid: 770c8854449c4f946a3fc4758ee70866, type: 3}
+  - {fileID: 21300000, guid: 280defe437551fa43904622713e5a5df, type: 3}
+  - {fileID: 21300000, guid: 6875fd6a0f9ff5141a53dfd77fc106f5, type: 3}
+  - {fileID: 21300000, guid: 14e0e47ad8243c3488d915e6a97f2f04, type: 3}
+  idleFps: 4
   hpBarBg: {fileID: 0}
   hpBarFill: {fileID: 0}
 --- !u!4 &1726427008
@@ -9041,6 +9374,43 @@ MonoBehaviour:
   hpBarBgColor: {r: 0.1, g: 0.1, b: 0.1, a: 0.9}
   hpBarFillColor: {r: 1, g: 0.25, b: 0.25, a: 1}
   hpBarFillThickness: 0.7
+  blankFrames:
+  - {fileID: 21300000, guid: 312890a3d02721c4b8f5c6c38016afc7, type: 3}
+  - {fileID: 21300000, guid: 1996b0956404916499a6ad645d60b4f4, type: 3}
+  - {fileID: 21300000, guid: b333f91a2bdbe4a4cbdf1b9e45281e82, type: 3}
+  - {fileID: 21300000, guid: 3de4a0f5efaa2f44d99963da6d7f6b9f, type: 3}
+  - {fileID: 21300000, guid: b1639875f18d3be489c174e300c49ea6, type: 3}
+  - {fileID: 21300000, guid: cfb171671fe298c44b11fee13a17407a, type: 3}
+  - {fileID: 21300000, guid: 7a466aed8f258e74ebb283922f63609f, type: 3}
+  - {fileID: 21300000, guid: 5f5df08538867594ba1458847be93967, type: 3}
+  rageFrames:
+  - {fileID: 21300000, guid: 48e84c9e026751d4ca6842b8e44cea89, type: 3}
+  - {fileID: 21300000, guid: 76e5c0d4de87c4542bc0d7635759b067, type: 3}
+  - {fileID: 21300000, guid: a16ddd18d6aaadf4cbe3327513b6c897, type: 3}
+  - {fileID: 21300000, guid: e09c9109ab160b042b3d6b18d7a545d7, type: 3}
+  - {fileID: 21300000, guid: ee56562bf6a8d4140bddc5635571c6d0, type: 3}
+  - {fileID: 21300000, guid: 07fc5442cc5752246a2397d3b528127f, type: 3}
+  - {fileID: 21300000, guid: 2503cf9c546498345be85dcd1c984e24, type: 3}
+  - {fileID: 21300000, guid: f16ace87297a9214f92ede527e349df2, type: 3}
+  sorrowFrames:
+  - {fileID: 21300000, guid: 223870b36a8633e4fbb109f98f2f4de8, type: 3}
+  - {fileID: 21300000, guid: 9ab5e9cd13f38304096c6aa032c650ea, type: 3}
+  - {fileID: 21300000, guid: 4e05bf9b7bbbc8144b4f635d6506cc3f, type: 3}
+  - {fileID: 21300000, guid: 42b13015be8265e4c82d66dc30f8c99a, type: 3}
+  - {fileID: 21300000, guid: 065992aabe2f6ce46854e6941cd00fd4, type: 3}
+  - {fileID: 21300000, guid: 64219e076b12f1c4cb12df50745613a2, type: 3}
+  - {fileID: 21300000, guid: 53baa230b79020c4a8a011f4b241aa33, type: 3}
+  - {fileID: 21300000, guid: 680952a3409f7544c87af09f65649f64, type: 3}
+  fearFrames:
+  - {fileID: 21300000, guid: 1a34fd9fa9fb6de43a229850d7f1588e, type: 3}
+  - {fileID: 21300000, guid: f9554e0e75fb7ad4691830818a55d072, type: 3}
+  - {fileID: 21300000, guid: cbb401f57cc084c4db0b7919ce2d17e7, type: 3}
+  - {fileID: 21300000, guid: 59b4fbe631095e544971304c8c498b4f, type: 3}
+  - {fileID: 21300000, guid: 770c8854449c4f946a3fc4758ee70866, type: 3}
+  - {fileID: 21300000, guid: 280defe437551fa43904622713e5a5df, type: 3}
+  - {fileID: 21300000, guid: 6875fd6a0f9ff5141a53dfd77fc106f5, type: 3}
+  - {fileID: 21300000, guid: 14e0e47ad8243c3488d915e6a97f2f04, type: 3}
+  idleFps: 4
   hpBarBg: {fileID: 0}
   hpBarFill: {fileID: 0}
 --- !u!4 &1874999878

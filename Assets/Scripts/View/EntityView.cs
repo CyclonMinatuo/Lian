@@ -229,7 +229,9 @@ public class EntityView : MonoBehaviour
 
             bool boss = snap.DollKind[i] == LianNative.DK_FORGET;
             var dv = v.View;
-            float size = boss ? 1.5f : (dv != null && dv.scale > 0f ? dv.scale : 0.84f);
+            var frames = dv != null ? dv.FramesFor(snap.DollKind[i]) : null;
+            bool useFrames = frames != null && frames.Length > 0;
+            float size = useFrames ? 1f : (boss ? 1.5f : (dv != null && dv.scale > 0f ? dv.scale : 0.84f));
             Color c = dv != null ? dv.ColorFor(snap.DollKind[i]) : PlaceholderArt.DollColor(snap.DollKind[i]);
             if (snap.DollAi[i] == 99) c = Color.Lerp(c, Color.white, 0.65f);   // 硬直
             if (snap.DollSane[i] != 0) c = PlaceholderArt.Sane;
@@ -237,11 +239,23 @@ public class EntityView : MonoBehaviour
             v.Body.enabled = true;
             v.Body.transform.position = v.Pos;
             v.Body.transform.localScale = Vector3.one * size;
-            v.Body.color = c;
+            if (useFrames)
+            {
+                // 帧素材已按 PPU 统一成 2 格高，这里只换图，不再缩放
+                int fi = (int)(Time.time * Mathf.Max(0.5f, dv.idleFps)) % frames.Length;
+                v.Body.sprite = frames[fi];
+                v.Body.color = c;   // 只做硬直/受击色染，正常态是白色
+            }
+            else
+            {
+                v.Body.sprite = PlaceholderArt.Square;
+                v.Body.color = c;
+            }
 
             int hpMax = Mathf.Max(1, snap.DollHpMax[i]);
             float ratio = Mathf.Clamp01(snap.DollHp[i] / (float)hpMax);
-            Vector3 barPos = v.Pos + new Vector3(0f, boss ? 1.05f : 0.62f, 0f);
+            float barY = useFrames ? 2.12f : (boss ? 1.05f : 0.62f);
+            Vector3 barPos = v.Pos + new Vector3(0f, barY, 0f);
             float barW = dv != null ? dv.hpBarWidth : HpBarW;
             float barH = dv != null ? dv.hpBarHeight : HpBarH;
             float thick = dv != null ? dv.hpBarFillThickness : 0.7f;

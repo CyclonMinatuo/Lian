@@ -248,6 +248,29 @@ int  Lian_SnapshotSize(void);              // sizeof(LianSnapshot)
 **移速改哪生效**：`PlayerView` 上的 `Move Every` / `Move Steps` 是权威。改完下一帧会写回 `LianParams.asset` 并下发到 C 层，Play 中改也立即生效。
 如果只在 `LianParams.asset` 里改，同样生效；但下次重新进 Play 时会被场景里 PlayerView 的值覆盖——所以移速建议固定在一处改（推荐 PlayerView）。
 
+### 敌人动画帧
+
+`Doll0`~`Doll9` 上的 `DollView` 支持按种类播放待机帧：
+
+| 字段 | 对应 |
+|---|---|
+| `Blank Frames` | 空白木偶（8 帧） |
+| `Rage Frames` | 怒木偶（8 帧） |
+| `Sorrow Frames` | 哀木偶（8 帧） |
+| `Fear Frames` | 惧木偶（8 帧） |
+| `Idle Fps` | 待机播放速度，默认 4 |
+
+帧素材在 `Assets/Art/Sprites/Enemies/`，四套尺寸不同（263~322px），
+PPU 已按高度反算（`height / 2.069`），显示高度统一 2.07 格——和玩家一样高。
+
+BOSS（遗忘）与「尚存理智」木偶没有素材，仍用色块。
+
+重新导入或换图：菜单 **Lian ▸ 6. 应用敌人动作帧**。
+
+> 敌人瓦片（`Tile_DollBlank` / `_Rage` / `_Sorrow` / `_Fear` / `_Sane` / `_Boss` 和 `Tile_Spawn`）
+> 的颜色 alpha 已设为 0。它们在 Tilemap 上只负责告诉逻辑层「这里有什么」，
+> 视觉全部由实体立绘承担——否则立绘脚下会多出一块色块底座。
+
 ### 地图导入自检
 
 菜单 **Lian ▸ 8. 验证地图导入** 会打印两样东西并对比：
