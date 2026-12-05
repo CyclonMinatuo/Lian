@@ -13,7 +13,8 @@ public static class FixDollTiles
     static readonly string[] Names =
     {
         "Tile_DollBlank", "Tile_DollRage", "Tile_DollSorrow",
-        "Tile_DollFear", "Tile_DollSane", "Tile_DollBoss", "Tile_Spawn",
+        "Tile_DollFear", "Tile_DollSane", "Tile_DollBoss",
+        "Tile_Spawn", "Tile_Npc",
     };
 
     [MenuItem("Lian/7. 敌人瓦片透明化")]

@@ -8,6 +8,7 @@ public class EntityView : MonoBehaviour
 {
     [Header("场景内实体（可在 Inspector 里换图 / 改色 / 改大小；留空则运行时自动生成）")]
     public SpriteRenderer playerSprite;
+    public SpriteRenderer npcSprite;
     [Tooltip("玩家对象上的 PlayerView；有它时外观/手感全部以 PlayerView 为准")]
     public PlayerView playerView;
 
@@ -24,6 +25,8 @@ public class EntityView : MonoBehaviour
     MapView _map;
 
     SpriteRenderer _player;
+    SpriteRenderer _npc;
+    NpcView _npcView;
     Vector3 _playerPos;
 
     // 玩家动画播放状态
@@ -57,6 +60,11 @@ public class EntityView : MonoBehaviour
 
         _player = playerSprite != null ? playerSprite : NewSprite("Player", PlaceholderArt.Square, PlaceholderArt.Player, 20);
         if (playerSprite == null) _player.transform.localScale = Vector3.one * 0.86f;
+
+        _npc = npcSprite != null ? npcSprite : NewSprite("Npc", PlaceholderArt.Square, PlaceholderArt.Npc, 15);
+        _npcView = _npc.GetComponent<NpcView>();
+        if (_npcView == null) _npcView = _npc.gameObject.AddComponent<NpcView>();
+        _npc.enabled = false;
 
         for (int i = 0; i < _dolls.Length; i++)
         {
@@ -125,6 +133,40 @@ public class EntityView : MonoBehaviour
         UpdatePlayer(snap);
         UpdateDolls(snap);
         UpdateProjs(snap);
+        UpdateNpc(snap);
+    }
+
+    /// <summary>老大爷只在城里出现，位置从城市网格里的 'T' 自动找。</summary>
+    void UpdateNpc(LianSnapshot snap)
+    {
+        bool show = snap.State == LianNative.GS_CITY;
+        _npc.enabled = show;
+        if (!show) return;
+
+        int stride = LianNative.MAP_W + 1;
+        int tx = -1, ty = -1;
+        for (int y = 0; y < LianNative.MAP_H && tx < 0; y++)
+            for (int x = 0; x < LianNative.MAP_W; x++)
+                if (snap.CityGrid[y * stride + x] == (byte)'T') { tx = x; ty = y; break; }
+        if (tx < 0) { _npc.enabled = false; return; }
+
+        var frames = _npcView != null ? _npcView.frames : null;
+        bool hasFrames = frames != null && frames.Length > 0;
+        _npc.transform.position = _map.TileToWorld(tx, ty) + new Vector3(0f, _npcView != null ? _npcView.yOffset : 0f, 0f);
+
+        if (hasFrames)
+        {
+            int fi = (int)(Time.time * Mathf.Max(0.5f, _npcView.fps)) % frames.Length;
+            _npc.sprite = frames[fi];
+            _npc.color = _npcView.tint;
+            _npc.transform.localScale = Vector3.one * Mathf.Max(0.1f, _npcView.scale);
+        }
+        else
+        {
+            _npc.sprite = PlaceholderArt.Square;
+            _npc.color = PlaceholderArt.Npc;
+            _npc.transform.localScale = Vector3.one * 0.86f;
+        }
     }
 
     void UpdatePlayer(LianSnapshot snap)
