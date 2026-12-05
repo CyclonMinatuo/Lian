@@ -21,7 +21,7 @@ extern "C" {
 #define AR_H           16          /* 结界高 */
 #define MAX_DOLLS      10
 #define MAX_PROJ       32
-#define CITY_DUNGEONS  3           /* 结界数量 */
+#define CITY_DUNGEONS  6           /* 结界数量 */
 
 /* 玩家属性 */
 #define HP_MAX     100
@@ -86,6 +86,9 @@ typedef struct {
     /* 玩家移动速度：每 moveEvery 帧移动一次、每次 moveSteps 格（默认 1/1 = 原版速度）
        moveEvery 2 = 半速；moveSteps 2 = 每帧两格（更快） */
     int moveEvery, moveSteps;
+
+    /* 巡逻：还没发现玩家时，每 patrolEvery 帧随机走一格（BOSS 与尚存理智者不巡逻；0 = 关闭） */
+    int patrolEvery;
 
     /* 动作时长与命中帧 */
     int lightFrames, lightHitFrame;      /* 3 / 2 */
@@ -268,7 +271,7 @@ typedef struct {
 
     /* dungeon meta */
     int dg_idx, dg_is_boss, dg_cleared, dg_clue_taken, dg_doll_count;
-    int dg_cleared_flags[3];
+    int dg_cleared_flags[CITY_DUNGEONS];
     int clue_count, choice, boss_dead, ending;
 
     /* grids */
@@ -313,6 +316,7 @@ LIAN_API void Lian_LoadCity(const char* flat, int w, int h);
 LIAN_API void Lian_LoadDungeon(int idx, const char* flat, int w, int h);
 /* 切场景后调用：按当前 dg.idx 重新 load_dungeon，让新导入的地图数据生效 */
 LIAN_API void Lian_ReloadDungeon(void);
+LIAN_API void Lian_LoadAndEnter(int idx);
 
 #ifdef __cplusplus
 }
