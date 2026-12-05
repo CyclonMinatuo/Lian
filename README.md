@@ -57,7 +57,7 @@ O:\Unity\Lian
 │   │       ├─ DialogView.cs         对话框（非阻塞状态机渲染）
 │   │       └─ TitleView.cs          标题画面
 │   └─ Editor\
-│       ├─ SceneSplitBuilder.cs       菜单 Lian/3：重建 Boot + Game + Dungeon1~3
+│       ├─ SceneSplitBuilder.cs       菜单 Lian/3：重建 Boot + Game + Dungeon1~6
 │       ├─ TilemapSceneBuilder.cs     瓦片/UI/实体构建工具（被 SceneSplitBuilder 复用）
 │       ├─ ArtAssetBuilder.cs         菜单 Lian/0：生成占位贴图
 │       ├─ NativeCheck.cs            batchmode 自检（DLL 加载 + 结构体尺寸 + 基础逻辑）
@@ -107,7 +107,7 @@ gcc -O2 -o ../_tmp/lian/test_lian.exe test_lian.c lian.c
 ```bash
 UNITY="O:/Unity/2022.3.62f3c1/Editor/Unity.exe"
 
-# 重建全部场景（Boot + Game + 三个结界；会覆盖手刷改动）
+# 重建全部场景（Boot + Game + 六个结界；会覆盖手刷改动）
 "$UNITY" -batchmode -quit -projectPath "O:/Unity/Lian" -executeMethod SceneSplitBuilder.Build -logFile O:/Unity/Lian-scene.log
 
 # 逻辑自检
@@ -163,7 +163,7 @@ int  Lian_SnapshotSize(void);              // sizeof(LianSnapshot)
   通过 `Lian_LoadCity` / `Lian_LoadDungeon` 导入 C 逻辑层，作为碰撞/刷怪的唯一数据源。
 - 空白格按地面（`.`）处理；只有墙需要显式画上。
 - 城市和结界共用一套瓦片，但墙/地面分两套颜色（`Tile_WallCity` / `Tile_WallDg` 等）。
-- 重新生成整套资源与场景：菜单 **Lian ▸ 3. 拆分场景（Boot + Game + 三个结界）**
+- 重新生成整套资源与场景：菜单 **Lian ▸ 3. 拆分场景（Boot + Game + 六个结界）**
   （会用 `DefaultMaps.cs` 里从 `lian.c` 提取的内置地图铺一遍；**会覆盖当前场景**，编辑前先备份）。
 
 ## 八、数值调节（全部参数可调）
@@ -194,7 +194,7 @@ int  Lian_SnapshotSize(void);              // sizeof(LianSnapshot)
 - **换图**：把自己的 Sprite 拖到对应对象的 `Sprite Renderer ▸ Sprite` 字段
 - **改色/大小/层级**：直接改 Sprite Renderer 的 Color / Transform Scale / Sorting Order
 - 运行时 `EntityView` 只同步位置与显隐，以及少数状态色（硬直变白、闪避半透明等）；它不会覆盖你设置的 sprite 和基础缩放
-- 场景里的对象由菜单 **Lian ▸ 3. 拆分场景（Boot + Game + 三个结界）** 生成；删掉某个对象后运行时会自动在内存里补一个（兜底），但那样就不在场景里了
+- 场景里的对象由菜单 **Lian ▸ 3. 拆分场景（Boot + Game + 六个结界）** 生成；删掉某个对象后运行时会自动在内存里补一个（兜底），但那样就不在场景里了
 
 占位贴图资产在 `Assets/Art/Sprites/Block.png`、`Circle.png`（PPU=16、Point、无压缩），
 也可以用 **Lian ▸ 0. 生成占位贴图资产** 重新生成。
@@ -278,10 +278,15 @@ PPU 按高度反算（`height / 2.069`），显示高度统一 2.07 格；BOSS �
 | `Sorrow Move Every` | 哀木偶后退间隔 | 5 |
 | `Fear Every` | 惧木偶游走间隔 | 3 |
 | `Forget Every` | BOSS 移动间隔 | 10 |
+| `Patrol Every` | 未发现玩家时的巡逻间隔（帧/格）；0 = 关闭巡逻 | 8 |
 
-**索敌规则**：木偶站桩不动，玩家一旦进入它的 3×3 视野就**永久锁定**，
+**索敌规则**：玩家一旦进入木偶的 3×3 视野就**永久锁定**，
 此后玩家跑再远也会追——这是「仇恨」不是「每帧测距」。
-未被锁定的木偶不会移动，也不会放技能（BOSS 的召唤/弹幕/传送同样要锁定后才触发）。
+
+**巡逻**：还没锁定玩家的木偶会按 `Patrol Every` 随机走动（每 N 帧一格），
+多只木偶的节奏自动错开。**BOSS 与尚存理智的哀木偶不巡逻**
+（BOSS 原地待机，sane 是剧情中立单位）。锁定后停止巡逻、改为追击；
+BOSS 的召唤/弹幕/传送同样要锁定后才触发。
 
 移速是「每 N 帧走 1 格」，20 会对应不足格数。逻辑帧 45ms，所以 `5` ≈ 4.4 格/秒。
 
@@ -386,15 +391,22 @@ Canvas (ScreenSpaceOverlay, 1920x1080 参考)
 | `Assets/Scenes/Dungeon1.unity` | Level(Grid) + Dg1Map | 里世界·桥下巷道 |
 | `Assets/Scenes/Dungeon2.unity` | Level(Grid) + Dg2Map | 里世界·旧广播站 |
 | `Assets/Scenes/Dungeon3.unity` | Level(Grid) + Dg3Map | 里世界·天台结界 |
+| `Assets/Scenes/Dungeon4.unity` | Level(Grid) + Dg4Map | 里世界·废弃诊室 |
+| `Assets/Scenes/Dungeon5.unity` | Level(Grid) + Dg5Map | 里世界·停电车站 |
+| `Assets/Scenes/Dungeon6.unity` | Level(Grid) + Dg6Map | 里世界·钟楼（最终 BOSS） |
 
-**运行时流程**：Boot 先加载（Build Settings 第 0 位）→ **标题画面只显示开始界面，不加载任何关卡** → 按任意键开始游戏 → `SceneFlow` 根据逻辑状态（GS_CITY / GS_DUNGEON）additive 加载对应关卡、卸载上一个 → `GameBootstrap.RebindLevel()` 把新场景的 Tilemap 数据导入 C 逻辑层，结界场景再调 `Lian_ReloadDungeon()` 让玩家落到新地图的出生点。
+**结界解锁链**：已取消。六个结界点位全部直接可进（`lian.c` 的 `gate_locked` 恒返回 0）。
+
+**特殊木偶（S，尚存理智）占比**：DG1 0/5、DG2 1/6、DG3 0/5、DG4 2/7、DG5 3/6、DG6 4/5（+ 1 只 BOSS）。进入 3×3 范围后才会锁定追击；S 半透明青绿、无血条、可按 E 对话拿记忆。
+
+**运行时流程**：Boot 先加载（Build Settings 第 0 位）→ **标题画面只显示开始界面，不加载任何关卡** → 按任意键开始游戏 → `SceneFlow` 根据逻辑状态（GS_CITY / GS_DUNGEON）additive 加载对应关卡、卸载上一个 → `GameBootstrap.RebindLevel()` 把新场景的 Tilemap 数据导入 C 逻辑层，结界场景再调 `Lian_LoadAndEnter(dgIdx)` 让逻辑层切到该关并让玩家落到新地图的出生点。
 
 编辑器打开工程会自动打开 `Boot.unity`（`Assets/Editor/StartupScene.cs`），点 Play 就是开始界面；随时可用菜单 **Lian ▸ 9. 打开开始界面场景** 回到 Boot。
 
 **怎么改**：
 - 改哪一关的地图，就打开哪个场景用 Tile Palette 刷，Play 时自动生效
-- 新加一关：复制一个 Dungeon 场景改名字 → 场景里 `Level/CityMap` 这类对象换名不影响，**关键是 `MapLayerView.kind` 要选对**（City / Dungeon1~3）→ 加到 Build Settings → 改 `SceneFlow` 的 `dungeonScenePrefix` 或扩展映射
-- 重建全部场景：菜单 **Lian ▸ 3. 拆分场景（Boot + Game + 三个结界）**（会覆盖手刷改动）
+- 新加一关：复制一个 Dungeon 场景改名字 → 场景里 `Level/CityMap` 这类对象换名不影响，**关键是 `MapLayerView.kind` 要选对**（City / Dungeon1~6）→ 加到 Build Settings → 改 `SceneFlow` 的 `dungeonScenePrefix` 或扩展映射
+- 重建全部场景：菜单 **Lian ▸ 3. 拆分场景（Boot + Game + 六个结界）**（会覆盖手刷改动）
 
 
 ## 十三、已知限制
