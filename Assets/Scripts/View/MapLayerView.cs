@@ -15,6 +15,9 @@ public class MapLayerView : MonoBehaviour
         Dungeon1 = 1,
         Dungeon2 = 2,
         Dungeon3 = 3,
+        Dungeon4 = 4,
+        Dungeon5 = 5,
+        Dungeon6 = 6,
     }
 
     [Header("这是哪张地图")]

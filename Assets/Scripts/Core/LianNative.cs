@@ -71,6 +71,8 @@ public static class LianNative
     /// <summary>按当前 dg 索引重新加载结界地图（切场景后让玩家落到新地图的 'P' 位置）。</summary>
     [DllImport(DLL, CallingConvention = CallingConvention.Cdecl)]
     public static extern void Lian_ReloadDungeon();
+    [DllImport(DLL, CallingConvention = CallingConvention.Cdecl)]
+    public static extern void Lian_LoadAndEnter(int idx);
 
     [DllImport(DLL, CallingConvention = CallingConvention.Cdecl)]
     public static extern void Lian_DefaultParams(out LianParams outParams);
@@ -127,7 +129,7 @@ public struct LianSnapshot
 
     // dungeon meta
     public int DgIdx, DgIsBoss, DgCleared, DgClueTaken, DgDollCount;
-    [MarshalAs(UnmanagedType.ByValArray, SizeConst = 3)] public int[] DgClearedFlags;
+    [MarshalAs(UnmanagedType.ByValArray, SizeConst = 6)] public int[] DgClearedFlags;
     public int ClueCount, Choice, BossDead, Ending;
 
     // grids（二维 char 数组按行连续展开）

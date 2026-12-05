@@ -38,6 +38,7 @@ public class GameBootstrap : MonoBehaviour
     public HudView hud;
     public DialogView dialog;
     public TitleView title;
+    public IntroPlayer intro;
     public Text errorText;
 
     Camera _cam;
@@ -96,7 +97,19 @@ public class GameBootstrap : MonoBehaviour
         }
         if (_loop != null && _loop.Ready)
         {
-            if (_loop.Snap.State == LianNative.GS_DUNGEON) LianNative.Lian_ReloadDungeon();
+            // 当前叠加的是哪个结界场景，就把逻辑层切到那一关（只靠 ReloadDungeon 会一直停在旧关卡）
+            int dgIdx = -1;
+            for (int i = 0; i < layers.Length; i++)
+            {
+                var lv = layers[i];
+                if (lv != null && lv.IsDungeon)
+                {
+                    if (lv.gameObject.activeInHierarchy) { dgIdx = lv.DungeonIndex; break; }
+                    if (dgIdx < 0) dgIdx = lv.DungeonIndex;
+                }
+            }
+            if (dgIdx >= 0) LianNative.Lian_LoadAndEnter(dgIdx);
+            else if (_loop.Snap.State == LianNative.GS_DUNGEON) LianNative.Lian_ReloadDungeon();
             LianNative.Lian_FillSnapshot(ref _loop.Snap);
         }
         Debug.Log("[Lian] 关卡场景重绑：" + layers.Length + " 个地图层");
@@ -244,6 +257,11 @@ public class GameBootstrap : MonoBehaviour
         }
         if (_errorText != null && _errorText.text.Length > 0) _errorText.text = string.Empty;
 
+        // 开场动画期间冻结逻辑，否则玩家按任意键跳过开场会连带把游戏推进到城市
+        bool introPlaying = intro != null && !intro.Finished;
+        _loop.Paused = introPlaying;
+        if (_hud != null) _hud.SetVisible(!introPlaying);   // 开场期间把 HUD 让出来，别盖住视频
+
         var snap = _loop.Snap;
         // 只在真正的 Play 模式切场景；Edit 模式（截图工具）由调用方手动切
         if (flow != null && Application.isPlaying) flow.Sync(snap.State, snap.DgIdx);
@@ -251,6 +269,7 @@ public class GameBootstrap : MonoBehaviour
         _entities.Refresh(snap);
         _hud.Refresh(snap);
         _dialog.Refresh(snap);
+        _title.suppressed = introPlaying;   // 开场动画没播完前压住标题
         _title.Refresh(snap);
         UpdateCamera(snap);
     }

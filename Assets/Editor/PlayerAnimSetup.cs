@@ -10,6 +10,8 @@ using UnityEngine;
 /// </summary>
 public static class PlayerAnimSetup
 {
+    /// <summary>被其它 Editor 流程调用时置 true，避免提前退出编辑器。</summary>
+    public static bool SuppressExit;
     const string AnimDir = "Assets/Art/Sprites/Actions";
     const string BootScene = "Assets/Scenes/Boot.unity";
     const float PPU = 145f;              // 300px 高 ≈ 2.07 格（行走帧的基准）
@@ -112,6 +114,6 @@ public static class PlayerAnimSetup
 
     static void Finish(int code)
     {
-        if (Application.isBatchMode) EditorApplication.Exit(code);
+        if (Application.isBatchMode && !SuppressExit) EditorApplication.Exit(code);
     }
 }

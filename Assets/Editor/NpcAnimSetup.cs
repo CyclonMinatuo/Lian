@@ -9,6 +9,8 @@ using UnityEngine;
 /// </summary>
 public static class NpcAnimSetup
 {
+    /// <summary>被其它 Editor 流程调用时置 true，避免提前退出编辑器。</summary>
+    public static bool SuppressExit;
     const string NpcDir = "Assets/Art/Sprites/Npc";
     const string BootScene = "Assets/Scenes/Boot.unity";
     const float TargetCells = 300f / 145f;   // 与其他角色同一基准：2.069 格
@@ -121,6 +123,6 @@ public static class NpcAnimSetup
 
     static void Finish(int code)
     {
-        if (Application.isBatchMode) EditorApplication.Exit(code);
+        if (Application.isBatchMode && !SuppressExit) EditorApplication.Exit(code);
     }
 }

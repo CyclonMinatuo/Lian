@@ -15,6 +15,8 @@ using UnityEngine;
 /// </summary>
 public static class EnemyAnimSetup
 {
+    /// <summary>被其它 Editor 流程调用时置 true，避免提前退出编辑器。</summary>
+    public static bool SuppressExit;
     const string EnemyDir = "Assets/Art/Sprites/Enemies";
     const string BootScene = "Assets/Scenes/Boot.unity";
     const float TargetCells = 300f / 145f;   // 与玩家 walk 帧同一基准：2.069 格
@@ -140,6 +142,6 @@ public static class EnemyAnimSetup
 
     static void Finish(int code)
     {
-        if (Application.isBatchMode) EditorApplication.Exit(code);
+        if (Application.isBatchMode && !SuppressExit) EditorApplication.Exit(code);
     }
 }

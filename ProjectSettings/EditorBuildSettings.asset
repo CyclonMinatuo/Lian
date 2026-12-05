@@ -20,4 +20,13 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Dungeon3.unity
     guid: 96c5359a0aaf58e4986e40e9fe1023fb
+  - enabled: 1
+    path: Assets/Scenes/Dungeon4.unity
+    guid: 159cbd1ab7b22a943b3643e73bf1d93f
+  - enabled: 1
+    path: Assets/Scenes/Dungeon5.unity
+    guid: 07779f695b9f5374fa3c0b7bd7750e93
+  - enabled: 1
+    path: Assets/Scenes/Dungeon6.unity
+    guid: 39e3480b06887a748b443869388c38ac
   m_configObjects: {}

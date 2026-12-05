@@ -24,6 +24,15 @@ public class HudView : MonoBehaviour
     [Header("飘字消息（底栏上方）")]
     public Text msg;
 
+    /// <summary>开场动画期间整层隐藏，避免盖住视频。</summary>
+    public void SetVisible(bool visible)
+    {
+        if (bottomBar != null && bottomBar.activeSelf != visible) bottomBar.SetActive(visible);
+        if (zoneLabel != null && zoneLabel.gameObject.activeSelf != visible) zoneLabel.gameObject.SetActive(visible);
+        if (hint != null && hint.gameObject.activeSelf != visible) hint.gameObject.SetActive(visible);
+        if (msg != null && msg.gameObject.activeSelf != visible) msg.gameObject.SetActive(visible);
+    }
+
     public void Refresh(LianSnapshot snap)
     {
         if (hpLabel == null) return;

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 32112ad8eab318b46a2f400266b80141, type: 3}
   m_Name: Tile_DollSorrow
   m_EditorClassIdentifier: 
-  m_Sprite: {fileID: 21300000, guid: f255a9f58e1953f40b8c32bea5b717ae, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 162d56f863417ed4a83d50dac49fc2e2, type: 3}
   m_Color: {r: 0.3137255, g: 0.5647059, b: 0.8784314, a: 0}
   m_Transform:
     e00: 1

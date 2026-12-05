@@ -41,6 +41,9 @@ public static class CaptureTool
         var boot = Object.FindObjectOfType<GameBootstrap>();
         if (boot == null) throw new System.Exception("GameBootstrap not found in scene");
 
+        // 截图不需要开场动画，直接判定为已播完
+        if (boot.intro != null) boot.intro.playOnStart = false;
+
         boot.Init();
         var loop = boot.Loop;
         if (loop == null) throw new System.Exception("GameLoop missing after Init");

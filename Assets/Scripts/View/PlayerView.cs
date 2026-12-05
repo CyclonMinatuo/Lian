@@ -93,30 +93,62 @@ public class PlayerView : MonoBehaviour
 
     public string ActionText { get { return action; } }
 
-    int _lastEvery = -1, _lastSteps = -1;
+    int _lastEvery = -1, _lastSteps = -1;              // 场景值快照
+    int _lastAssetEvery = -1, _lastAssetSteps = -1;    // 参数资产快照
     void Awake()
     {
-        /* 场景里的 Inspector 值即权威；_last 置 -1 让 Update 首帧写回参数资产。
-           不要在这里从参数资产反向覆盖——那会把 Inspector 刚改的值吃掉。 */
+        /* 启动时以场景值为准（用户刚在 Inspector 改的那份），并且立刻写回资产——
+           只记快照不够：资产里还是旧值，GameLoop 会把旧值下发给 C 层，表现为
+           「进游戏（或开场动画播完）后移动速度被重置」。
+           写回后快照与资产一致，之后 Update 里谁被改就同步谁。 */
         if (moveEvery < 1) moveEvery = 1;
         if (moveSteps < 1) moveSteps = 1;
-        _lastEvery = -1;
-        _lastSteps = -1;
+        _lastEvery = moveEvery;
+        _lastSteps = moveSteps;
+        if (paramsAsset != null)
+        {
+            paramsAsset.values.moveEvery = moveEvery;
+            paramsAsset.values.moveSteps = moveSteps;
+            paramsAsset.revision++;
+            _lastAssetEvery = paramsAsset.values.moveEvery;
+            _lastAssetSteps = paramsAsset.values.moveSteps;
+        }
     }
 
     void Update()
     {
-        /* 场景值权威：Inspector 改了就写回参数资产，GameLoop 下一帧下发到 C 层。
-           靠 _last 变化检测即可——Update 每帧跑，Awake 后的首帧必定同步一次。 */
+        /* 双向同步，启动时不互相覆盖：
+           - 场景值被改 → 写回资产
+           - 资产被改 → 读进场景
+           两边都靠「快照变化」判断，Awake 里把快照设成当前值，
+           所以进 Play 的第一帧不会发生任何覆盖。 */
         if (moveEvery < 1) moveEvery = 1;
         if (moveSteps < 1) moveSteps = 1;
-        if (moveEvery == _lastEvery && moveSteps == _lastSteps) return;
-        _lastEvery = moveEvery;
-        _lastSteps = moveSteps;
         if (paramsAsset == null) return;
-        paramsAsset.values.moveEvery = moveEvery;
-        paramsAsset.values.moveSteps = moveSteps;
-        paramsAsset.revision++;
+
+        // 1) 场景值变了 → 写回资产
+        if (moveEvery != _lastEvery || moveSteps != _lastSteps)
+        {
+            _lastEvery = moveEvery;
+            _lastSteps = moveSteps;
+            paramsAsset.values.moveEvery = moveEvery;
+            paramsAsset.values.moveSteps = moveSteps;
+            paramsAsset.revision++;
+            _lastAssetEvery = moveEvery;
+            _lastAssetSteps = moveSteps;
+            return;
+        }
+
+        // 2) 资产值变了 → 读进场景
+        if (paramsAsset.values.moveEvery != _lastAssetEvery || paramsAsset.values.moveSteps != _lastAssetSteps)
+        {
+            moveEvery = Mathf.Max(1, paramsAsset.values.moveEvery);
+            moveSteps = Mathf.Max(1, paramsAsset.values.moveSteps);
+            _lastEvery = moveEvery;
+            _lastSteps = moveSteps;
+            _lastAssetEvery = paramsAsset.values.moveEvery;
+            _lastAssetSteps = paramsAsset.values.moveSteps;
+        }
     }
 
     /// <summary>每帧由 EntityView 调用，刷新只读状态。</summary>

@@ -3,6 +3,8 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.Tilemaps;
+using UnityEngine.UI;
+using UnityEngine.Video;
 
 /// <summary>
 /// 把关卡拆成独立场景：
@@ -33,6 +35,12 @@ public static class SceneSplitBuilder
                    DefaultMaps.Dg2, LianNative.AR_W, LianNative.AR_H, tiles);
         BuildLevel("Dungeon3", "Dg3Map", MapLayerView.LayerKind.Dungeon3,
                    DefaultMaps.Dg3, LianNative.AR_W, LianNative.AR_H, tiles);
+        BuildLevel("Dungeon4", "Dg4Map", MapLayerView.LayerKind.Dungeon4,
+                   DefaultMaps.Dg4, LianNative.AR_W, LianNative.AR_H, tiles);
+        BuildLevel("Dungeon5", "Dg5Map", MapLayerView.LayerKind.Dungeon5,
+                   DefaultMaps.Dg5, LianNative.AR_W, LianNative.AR_H, tiles);
+        BuildLevel("Dungeon6", "Dg6Map", MapLayerView.LayerKind.Dungeon6,
+                   DefaultMaps.Dg6, LianNative.AR_W, LianNative.AR_H, tiles);
 
         var list = new List<EditorBuildSettingsScene>();
         list.Add(new EditorBuildSettingsScene(Dir + "Boot.unity", true));
@@ -40,10 +48,25 @@ public static class SceneSplitBuilder
         list.Add(new EditorBuildSettingsScene(Dir + "Dungeon1.unity", true));
         list.Add(new EditorBuildSettingsScene(Dir + "Dungeon2.unity", true));
         list.Add(new EditorBuildSettingsScene(Dir + "Dungeon3.unity", true));
+        list.Add(new EditorBuildSettingsScene(Dir + "Dungeon4.unity", true));
+        list.Add(new EditorBuildSettingsScene(Dir + "Dungeon5.unity", true));
+        list.Add(new EditorBuildSettingsScene(Dir + "Dungeon6.unity", true));
         EditorBuildSettings.scenes = list.ToArray();
 
+        FixDollTiles.SuppressExit = true;
+        NpcAnimSetup.SuppressExit = true;
+        PlayerAnimSetup.SuppressExit = true;
+        EnemyAnimSetup.SuppressExit = true;
+        FixDollTiles.Run();          // 重建瓦片会把敌人/出生点瓦片的 alpha 恢复，这里补一次透明化
+        NpcAnimSetup.Apply();        // 重建 Boot 会丢 npcSprite 引用，这里补一次绑定
+        PlayerAnimSetup.Apply();     // 主角动画帧数组会随场景重建丢失
+        EnemyAnimSetup.Apply();      // 木偶动画帧数组同理
+        FixDollTiles.SuppressExit = false;
+        NpcAnimSetup.SuppressExit = false;
+        PlayerAnimSetup.SuppressExit = false;
+        EnemyAnimSetup.SuppressExit = false;
         AssetDatabase.SaveAssets();
-        Debug.Log("[Lian] 拆分场景已生成：Boot / Game / Dungeon1~3");
+        Debug.Log("[Lian] 拆分场景已生成：Boot / Game / Dungeon1~6");
         if (Application.isBatchMode) EditorApplication.Exit(0);
     }
 
@@ -84,6 +107,7 @@ public static class SceneSplitBuilder
 
         TilemapSceneBuilder.BuildUI(boot);
         var ev = TilemapSceneBuilder.BuildEntities(null, paramsAsset);
+        BuildIntro(boot);
 
         // 常驻对象跨场景保留（Edit 模式不能直接 DontDestroyOnLoad，挂组件在运行时处理）
         bootGo.AddComponent<PersistentObject>();
@@ -105,15 +129,24 @@ public static class SceneSplitBuilder
         {
             { '#', t["Tile_WallCity"] }, { '.', t["Tile_FloorCity"] }, { '=', t["Tile_Bridge"] },
             { '1', Gate(1, t) }, { '2', Gate(2, t) }, { '3', Gate(3, t) },
+            { '4', Gate(4, t) }, { '5', Gate(5, t) }, { '6', Gate(6, t) },
             { 'T', t["Tile_Npc"] }, { 'P', t["Tile_Spawn"] },
         };
     }
 
+    /// <summary>按编号取入口瓦片；1~6 不存在时从 Tile_Gate 复制一份并写入 symbol。</summary>
     static LevelTile Gate(int n, Dictionary<string, LevelTile> t)
     {
         var path = "Assets/Art/Tiles/Tile_Gate" + n + ".asset";
         var tile = AssetDatabase.LoadAssetAtPath<LevelTile>(path);
-        return tile != null ? tile : t["Tile_Gate"];
+        if (tile != null) return tile;
+        var baseTile = t["Tile_Gate"];
+        if (baseTile == null) return null;
+        var copy = Object.Instantiate(baseTile);
+        copy.name = "Tile_Gate" + n;
+        copy.symbol = n.ToString();
+        AssetDatabase.CreateAsset(copy, path);
+        return copy;
     }
 
     static Dictionary<char, LevelTile> BuildDungeonDict(Dictionary<string, LevelTile> t)
@@ -125,6 +158,67 @@ public static class SceneSplitBuilder
             { 'b', t["Tile_DollBlank"] }, { 'r', t["Tile_DollRage"] }, { 's', t["Tile_DollSorrow"] },
             { 'f', t["Tile_DollFear"] }, { 'S', t["Tile_DollSane"] }, { 'B', t["Tile_DollBoss"] },
         };
+    }
+
+    /// <summary>开场动画：Canvas 下全屏 RawImage + VideoPlayer + 持久化 RenderTexture。</summary>
+    static void BuildIntro(GameBootstrap boot)
+    {
+        const string VideoPath = "Assets/Art/Video/Intro.mp4";
+        const string RtPath = "Assets/Art/Video/IntroRT.renderTexture";
+
+        var canvas = GameObject.Find("Canvas");
+        if (canvas == null) { Debug.LogWarning("[Lian] 找不到 Canvas，跳过开场动画"); return; }
+
+        var clip = AssetDatabase.LoadAssetAtPath<VideoClip>(VideoPath);
+        if (clip == null) { Debug.LogWarning("[Lian] 开场视频不存在：" + VideoPath); return; }
+
+        var rt = AssetDatabase.LoadAssetAtPath<RenderTexture>(RtPath);
+        if (rt == null)
+        {
+            rt = new RenderTexture(1280, 720, 0);
+            rt.name = "IntroRT";
+            AssetDatabase.CreateAsset(rt, RtPath);
+            AssetDatabase.SaveAssets();
+        }
+
+        // 必须是 RectTransform 并铺满 Canvas，否则 Screen 的 anchor(0,1) 无处可依，
+        // RawImage 会塌成 0 尺寸 —— 这就是"视频在播但看不到画面"的直接原因。
+        var go = new GameObject("Intro", typeof(RectTransform));
+        go.transform.SetParent(canvas.transform, false);
+        var irt = go.GetComponent<RectTransform>();
+        irt.anchorMin = Vector2.zero;
+        irt.anchorMax = Vector2.one;
+        irt.offsetMin = Vector2.zero;
+        irt.offsetMax = Vector2.zero;
+
+        var vp = go.AddComponent<VideoPlayer>();
+        vp.clip = clip;
+        vp.playOnAwake = false;
+        vp.isLooping = false;
+        vp.waitForFirstFrame = true;
+        vp.renderMode = VideoRenderMode.RenderTexture;
+        vp.targetTexture = rt;
+        vp.audioOutputMode = VideoAudioOutputMode.Direct;
+
+        var imgGo = new GameObject("Screen");
+        imgGo.transform.SetParent(go.transform, false);
+        var raw = imgGo.AddComponent<RawImage>();
+        raw.texture = rt;
+        raw.raycastTarget = false;
+        var rtf = raw.rectTransform;
+        rtf.anchorMin = Vector2.zero;
+        rtf.anchorMax = Vector2.one;
+        rtf.offsetMin = Vector2.zero;
+        rtf.offsetMax = Vector2.zero;
+
+        var intro = go.AddComponent<IntroPlayer>();
+        intro.screen = raw;
+        intro.playOnStart = true;
+        intro.skipWithAnyKey = true;
+
+        go.transform.SetAsLastSibling();
+        boot.intro = intro;
+        Debug.Log("[Lian] 开场动画已接入：" + VideoPath + "（15s，可按键跳过）");
     }
 
     /// <summary>单个关卡场景：只有 Grid + 一张 Tilemap。</summary>

@@ -28,8 +28,9 @@ MonoBehaviour:
     rewindInv: 10
     passiveInv: 12
     stamRegen: 3
-    moveEvery: 1
+    moveEvery: 3
     moveSteps: 1
+    patrolEvery: 20
     lightFrames: 3
     lightHitFrame: 2
     heavyFrames: 8
@@ -94,4 +95,4 @@ MonoBehaviour:
     saneMemoryGain: 15
     npcFullMemory: 70
     msgT: 150
-  revision: 4
+  revision: 6

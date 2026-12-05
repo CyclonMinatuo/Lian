@@ -33,6 +33,7 @@ public class EntityView : MonoBehaviour
     float _walkT;
     float _idleT;
     float _lastMoveAt = -999f;
+    int _moveFrames;
     Vector2Int _lastTile;
     bool _tileInit;
 
@@ -220,9 +221,14 @@ public class EntityView : MonoBehaviour
             {
                 _lastMoveAt = Time.time;
                 _idleT = 0f;
+                _moveFrames = 12;          // 12 帧（约 0.2 秒）内保持走路状态，覆盖 45ms 一格的逻辑步频
+            }
+            else if (_moveFrames > 0)
+            {
+                _moveFrames--;
             }
 
-            bool moving = Time.time - _lastMoveAt <= Mathf.Max(0.02f, pv.walkHold);
+            bool moving = moved > 0 || _moveFrames > 0;
 
             Sprite sp = null;
             if (snap.PAct != LianNative.ST_IDLE)
@@ -274,9 +280,12 @@ public class EntityView : MonoBehaviour
             var frames = dv != null ? dv.FramesFor(snap.DollKind[i]) : null;
             bool useFrames = frames != null && frames.Length > 0;
             float size = useFrames ? 1f : (boss ? 1.5f : (dv != null && dv.scale > 0f ? dv.scale : 0.84f));
-            Color c = dv != null ? dv.ColorFor(snap.DollKind[i]) : PlaceholderArt.DollColor(snap.DollKind[i]);
+            bool isSane = snap.DollSane[i] != 0;
+            Color c = useFrames
+                ? Color.white                                                        // 有立绘就别染色，否则 BOSS 会被染成金色
+                : (dv != null ? dv.ColorFor(snap.DollKind[i]) : PlaceholderArt.DollColor(snap.DollKind[i]));
             if (snap.DollAi[i] == 99) c = Color.Lerp(c, Color.white, 0.65f);   // 硬直
-            if (snap.DollSane[i] != 0) c = PlaceholderArt.Sane;
+            if (isSane) c = new Color(0.62f, 0.95f, 0.86f, 0.55f);   // 中立木偶：半透明青绿，一眼可辨
 
             v.Body.enabled = true;
             v.Body.transform.position = v.Pos;
@@ -303,12 +312,12 @@ public class EntityView : MonoBehaviour
             float thick = dv != null ? dv.hpBarFillThickness : 0.7f;
             float w = boss ? barW * 2f : barW;
 
-            v.HpBg.enabled = true;
+            v.HpBg.enabled = !isSane;   // 中立木偶不显示血条，避免被当成可打目标
             v.HpBg.transform.position = barPos;
             v.HpBg.transform.localScale = new Vector3(w, barH, 1f);
             if (dv != null) v.HpBg.color = dv.hpBarBgColor;
 
-            v.HpFill.enabled = true;
+            v.HpFill.enabled = !isSane;
             v.HpFill.color = boss
                 ? new Color(1f, 0.82f, 0.2f, 1f)
                 : (dv != null ? dv.hpBarFillColor : new Color(1f, 0.25f, 0.25f, 1f));

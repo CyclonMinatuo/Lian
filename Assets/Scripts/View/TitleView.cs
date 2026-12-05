@@ -9,10 +9,13 @@ public class TitleView : MonoBehaviour
     [Header("标题画面根节点（场景里预摆，默认隐藏）")]
     public GameObject root;
 
+    /// <summary>开场动画播放期间由 GameBootstrap 置 true，临时压住标题。</summary>
+    [HideInInspector] public bool suppressed;
+
     public void Refresh(LianSnapshot snap)
     {
         if (root == null) return;
-        bool show = snap.State == LianNative.GS_TITLE;
+        bool show = snap.State == LianNative.GS_TITLE && !suppressed;
         if (root.activeSelf != show) root.SetActive(show);
     }
 }

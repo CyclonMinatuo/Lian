@@ -43,6 +43,9 @@ public struct LianParams
     [Tooltip("每次移动几格，1 = 原版；2 = 每帧两格")]
     public int moveSteps;
 
+    [Tooltip("巡逻间隔（帧）：未发现玩家时每 N 帧随机走一格；0 = 关闭巡逻")]
+    public int patrolEvery;
+
     [Header("动作时长 / 命中帧")]
     public int lightFrames;
     public int lightHitFrame;
@@ -154,6 +157,7 @@ public struct LianParams
             stamRegen = 3,
             moveEvery = 1,
             moveSteps = 1,
+            patrolEvery = 20,
             lightFrames = 3, lightHitFrame = 2,
             heavyFrames = 8, heavyHitFrame = 4,
             parryFrames = 6,
