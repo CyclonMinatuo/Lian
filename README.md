@@ -254,18 +254,38 @@ int  Lian_SnapshotSize(void);              // sizeof(LianSnapshot)
 
 | 字段 | 对应 |
 |---|---|
-| `Blank Frames` | 空白木偶（8 帧） |
+| `Blank Frames` | 空白木偶（6 帧） |
 | `Rage Frames` | 怒木偶（8 帧） |
 | `Sorrow Frames` | 哀木偶（8 帧） |
 | `Fear Frames` | 惧木偶（8 帧） |
+| `Forget Frames` | BOSS 遗忘（4 帧，85×128 像素画） |
 | `Idle Fps` | 待机播放速度，默认 4 |
 
-帧素材在 `Assets/Art/Sprites/Enemies/`，四套尺寸不同（263~322px），
-PPU 已按高度反算（`height / 2.069`），显示高度统一 2.07 格——和玩家一样高。
-
-BOSS（遗忘）与「尚存理智」木偶没有素材，仍用色块。
+帧素材在 `Assets/Art/Sprites/Enemies/`。小兵四套尺寸不同（263~322px），
+PPU 按高度反算（`height / 2.069`），显示高度统一 2.07 格；BOSS 按 4.2 格算（PPU 30.48）并用 Point 采样。
 
 重新导入或换图：菜单 **Lian ▸ 6. 应用敌人动作帧**。
+
+### 木偶 AI（索敌与移速）
+
+全部在 `Assets/Config/LianParams.asset` 里改，运行中即时生效。
+
+| 参数 | 含义 | 默认 |
+|---|---|---|
+| `Aggro Range` | 索敌半径（切比雪夫距离），1 = 以自己为中心的 **3×3**；0 = 全图索敌 | 1 |
+| `Blank Every` | 空白木偶移动间隔（帧/格） | 5 |
+| `Rage Every` | 怒木偶移动间隔 | 7 |
+| `Sorrow Move Every` | 哀木偶后退间隔 | 5 |
+| `Fear Every` | 惧木偶游走间隔 | 3 |
+| `Forget Every` | BOSS 移动间隔 | 10 |
+
+**索敌规则**：木偶站桩不动，玩家一旦进入它的 3×3 视野就**永久锁定**，
+此后玩家跑再远也会追——这是「仇恨」不是「每帧测距」。
+未被锁定的木偶不会移动，也不会放技能（BOSS 的召唤/弹幕/传送同样要锁定后才触发）。
+
+移速是「每 N 帧走 1 格」，20 会对应不足格数。逻辑帧 45ms，所以 `5` ≈ 4.4 格/秒。
+
+### NPC 待机帧
 
 ### NPC 待机帧
 

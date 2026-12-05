@@ -19,6 +19,8 @@ public class LianParamsAsset : ScriptableObject
         /* 老资产没有移速字段（序列化成 0），这里补成原版速度 */
         if (values.moveEvery < 1) values.moveEvery = 1;
         if (values.moveSteps < 1) values.moveSteps = 1;
+        if (values.sorrowMoveEvery < 1) values.sorrowMoveEvery = 5;
+        if (values.aggroRange < 0) values.aggroRange = 1;
     }
 
     void OnValidate()

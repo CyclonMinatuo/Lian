@@ -46,16 +46,19 @@ void Lian_DefaultParams(LianParams* o)
 
     o->dollHp0 = 24; o->dollHp1 = 40; o->dollHp2 = 30; o->dollHp3 = 26; o->dollHp4 = 260;
 
-    o->blankEvery = 3; o->blankDmg = 6; o->blankCd = 10;
+    o->aggroRange = 1;   /* 3x3 索敌 */
+
+    o->blankEvery = 5; o->blankDmg = 6; o->blankCd = 10;
 
     o->rageRange = 6; o->rageWindup = 3; o->rageDashSteps = 4; o->rageDashDmg = 16; o->rageDashCd = 12;
-    o->rageEvery = 4; o->rageMeleeDmg = 12; o->rageMeleeCd = 10;
+    o->rageEvery = 7; o->rageMeleeDmg = 12; o->rageMeleeCd = 10;
 
     o->sorrowRange = 5; o->sorrowEvery = 10; o->sorrowProjDmg = 8; o->sorrowSlow = 8; o->sorrowCd = 9;
+    o->sorrowMoveEvery = 5;
 
-    o->fearEvery = 2; o->fearChasePercent = 66; o->fearDmg = 6; o->fearCd = 9;
+    o->fearEvery = 3; o->fearChasePercent = 66; o->fearDmg = 6; o->fearCd = 9;
 
-    o->forgetEvery = 3; o->forgetDmg = 10; o->forgetCd = 10;
+    o->forgetEvery = 10; o->forgetDmg = 10; o->forgetCd = 10;
     o->forgetPhaseEvery = 14;
     o->forgetSummonCount = 2;
     o->forgetBurstDmg = 10;
@@ -996,6 +999,13 @@ void spawn_doll(DollKind k, int x, int y, int sane)
     }
 }
 
+/* 索敌：以自己为中心的 (2*aggroRange+1) x (2*aggroRange+1) 范围 */
+static int can_aggro(const Doll* d)
+{
+    if (GP.aggroRange <= 0) return 1;
+    return d->aggro;
+}
+
 void dolls_update(void)
 {
     Player* p = &G.p;
@@ -1008,13 +1018,18 @@ void dolls_update(void)
         if (d->sane) continue;          /* 尚存理智的人偶：中立，不攻击 */
         if (d->atkCd > 0) d->atkCd--;
 
+        /* 索敌：进入以自己为中心的 (2*aggroRange+1)^2 视野后永久锁定 */
+        if (GP.aggroRange > 0 && !d->aggro
+            && mdist(d->x, d->y, G.p.x, G.p.y) <= GP.aggroRange)
+            d->aggro = 1;
+
         /* 硬直 */
         if (d->ai == 99) { if (--d->t <= 0) d->ai = 0; continue; }
 
         switch (d->kind) {
 
         case DK_BLANK:      /* 空白木偶：慢速逼近，近战 */
-            if (GP.blankEvery > 0 && G.frame % GP.blankEvery == 0) step_toward(d, p->x, p->y, 1);
+            if (can_aggro(d) && GP.blankEvery > 0 && G.frame % GP.blankEvery == 0) step_toward(d, p->x, p->y, 1);
             if (mdist(d->x, d->y, p->x, p->y) == 1 && d->atkCd == 0) {
                 doll_hit_player(d, GP.blankDmg, 0);
                 d->atkCd = GP.blankCd;
@@ -1044,7 +1059,7 @@ void dolls_update(void)
                 d->t = GP.rageWindup;                          /* 进入蓄力 */
                 break;
             }
-            if (GP.rageEvery > 0 && G.frame % GP.rageEvery == 0) step_toward(d, p->x, p->y, 1);
+            if (can_aggro(d) && GP.rageEvery > 0 && G.frame % GP.rageEvery == 0) step_toward(d, p->x, p->y, 1);
             if (mdist(d->x, d->y, p->x, p->y) == 1 && d->atkCd == 0) {
                 doll_hit_player(d, GP.rageMeleeDmg, 0);
                 d->atkCd = GP.rageMeleeCd;
@@ -1052,7 +1067,8 @@ void dolls_update(void)
             break;
 
         case DK_SORROW:     /* 哀木偶：保持距离，远程减速弹 */
-            if (mdist(d->x, d->y, p->x, p->y) < GP.sorrowRange)
+            if (can_aggro(d) && GP.sorrowMoveEvery > 0 && G.frame % GP.sorrowMoveEvery == 0
+                && mdist(d->x, d->y, p->x, p->y) < GP.sorrowRange)
                 step_toward(d, d->x + (d->x - p->x), d->y + (d->y - p->y), 1);
             if (GP.sorrowEvery > 0 && G.frame % GP.sorrowEvery == 0 && d->atkCd == 0) {
                 int dx = (p->x > d->x) - (p->x < d->x);
@@ -1063,7 +1079,7 @@ void dolls_update(void)
             break;
 
         case DK_FEAR:       /* 惧木偶：高速游走，贴身偷袭 */
-            if (GP.fearEvery > 0 && G.frame % GP.fearEvery == 0) {
+            if (can_aggro(d) && GP.fearEvery > 0 && G.frame % GP.fearEvery == 0) {
                 if ((rand() % 100) < GP.fearChasePercent) step_toward(d, p->x, p->y, 1);
                 else random_step(d);
             }
@@ -1074,12 +1090,12 @@ void dolls_update(void)
             break;
 
         case DK_FORGET:     /* BOSS 遗忘：召唤 / 弹幕 / 传送 */
-            if (GP.forgetEvery > 0 && G.frame % GP.forgetEvery == 0) step_toward(d, p->x, p->y, 1);
+            if (can_aggro(d) && GP.forgetEvery > 0 && G.frame % GP.forgetEvery == 0) step_toward(d, p->x, p->y, 1);
             if (mdist(d->x, d->y, p->x, p->y) == 1 && d->atkCd == 0) {
                 doll_hit_player(d, GP.forgetDmg, 0);
                 d->atkCd = GP.forgetCd;
             }
-            if (GP.forgetPhaseEvery > 0 && G.frame % GP.forgetPhaseEvery == 0) {
+            if (can_aggro(d) && GP.forgetPhaseEvery > 0 && G.frame % GP.forgetPhaseEvery == 0) {
                 switch (phase) {
                 case 0: {  /* 召唤两只空白木偶 */
                     int sx[4] = { d->x+2, d->x-2, d->x, d->x };

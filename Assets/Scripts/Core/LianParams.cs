@@ -65,6 +65,9 @@ public struct LianParams
     public int dollHp3;
     public int dollHp4;
 
+    [Tooltip("索敌范围：切比雪夫距离，1 = 以自己为中心的 3x3；0 = 不限制")]
+    public int aggroRange;
+
     [Header("空白木偶")]
     public int blankEvery;
     public int blankDmg;
@@ -86,6 +89,8 @@ public struct LianParams
     public int sorrowProjDmg;
     public int sorrowSlow;
     public int sorrowCd;
+    [Tooltip("后退移动间隔（帧/格），默认 5")]
+    public int sorrowMoveEvery;
 
     [Header("惧木偶")]
     public int fearEvery;
@@ -155,12 +160,14 @@ public struct LianParams
             dodgeFrames = 6, dodgeStepEvery = 3, dodgeInv = 6,
             staggerLight = 5, staggerHeavy = 10, parryStagger = 8,
             dollHp0 = 24, dollHp1 = 40, dollHp2 = 30, dollHp3 = 26, dollHp4 = 260,
-            blankEvery = 3, blankDmg = 6, blankCd = 10,
+            aggroRange = 1,
+            blankEvery = 5, blankDmg = 6, blankCd = 10,
             rageRange = 6, rageWindup = 3, rageDashSteps = 4, rageDashDmg = 16, rageDashCd = 12,
-            rageEvery = 4, rageMeleeDmg = 12, rageMeleeCd = 10,
+            rageEvery = 7, rageMeleeDmg = 12, rageMeleeCd = 10,
             sorrowRange = 5, sorrowEvery = 10, sorrowProjDmg = 8, sorrowSlow = 8, sorrowCd = 9,
-            fearEvery = 2, fearChasePercent = 66, fearDmg = 6, fearCd = 9,
-            forgetEvery = 3, forgetDmg = 10, forgetCd = 10,
+            sorrowMoveEvery = 5,
+            fearEvery = 3, fearChasePercent = 66, fearDmg = 6, fearCd = 9,
+            forgetEvery = 10, forgetDmg = 10, forgetCd = 10,
             forgetPhaseEvery = 14,
             forgetSummonCount = 2,
             forgetBurstDmg = 10,

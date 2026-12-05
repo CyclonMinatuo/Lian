@@ -12,7 +12,8 @@ public static class PlayerAnimSetup
 {
     const string AnimDir = "Assets/Art/Sprites/Actions";
     const string BootScene = "Assets/Scenes/Boot.unity";
-    const float PPU = 145f;   // 300px 高 ≈ 2.07 格
+    const float PPU = 145f;              // 300px 高 ≈ 2.07 格（行走帧的基准）
+    const float TargetCells = 300f / 145f;
 
     [MenuItem("Lian/5. 应用 Q 版动作帧")]
     public static void Apply()
@@ -34,7 +35,14 @@ public static class PlayerAnimSetup
             {
                 imp.textureType = TextureImporterType.Sprite;
                 imp.spriteImportMode = SpriteImportMode.Single;
-                imp.spritePixelsPerUnit = PPU;
+                // 关键：PPU 按纹理实际高度反算，让每一帧都显示成 TargetCells 格高。
+                // 待机帧 246px、行走帧 300px，若都写死 PPU=145，站着会比走路矮 22%。
+
+                var tex = AssetDatabase.LoadAssetAtPath<Texture2D>(path);
+                if (tex != null && tex.height > 0)
+                    imp.spritePixelsPerUnit = tex.height / TargetCells;
+                else
+                    imp.spritePixelsPerUnit = PPU;
                 // 脚底对齐格子中心：pivot 放到底部中点，否则 2 格高的角色会上下各溢出一格
                 var ts = new TextureImporterSettings();
                 imp.ReadTextureSettings(ts);
@@ -60,7 +68,7 @@ public static class PlayerAnimSetup
             return;
         }
 
-        pv.idleFrames = Pick(map, "idle_", 4);
+        pv.idleFrames = PickOr(map, new[] { "idle_b", "idle_" }, 4);
         pv.walkRightFrames = Pick(map, "walk_right_", 6);
         pv.walkDownFrames = Pick(map, "walk_down_", 6);
         pv.walkLeftFrames = Pick(map, "walk_left_", 6);
@@ -89,6 +97,17 @@ public static class PlayerAnimSetup
             else Debug.LogWarning("[Anim] 缺少 " + prefix + i);
         }
         return list.ToArray();
+    }
+
+    static Sprite[] PickOr(Dictionary<string, Sprite> map, string[] prefixes, int count)
+    {
+        foreach (var p in prefixes)
+        {
+            bool all = true;
+            for (int i = 0; i < count; i++) if (!map.ContainsKey(p + i)) { all = false; break; }
+            if (all) return Pick(map, p, count);
+        }
+        return Pick(map, prefixes[0], count);
     }
 
     static void Finish(int code)

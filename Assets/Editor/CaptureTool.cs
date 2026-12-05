@@ -114,7 +114,7 @@ public static class CaptureTool
         for (int i = 0; i < t.childCount; i++) SetLayerRecursive(t.GetChild(i), layer);
     }
 
-    static void Shot(GameBootstrap boot, GameLoop loop, string name)
+    internal static void Shot(GameBootstrap boot, GameLoop loop, string name)
     {
         var cam = boot.Cam;
         var canvas = boot.Canvas;

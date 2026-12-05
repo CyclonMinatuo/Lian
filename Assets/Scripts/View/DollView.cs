@@ -40,6 +40,8 @@ public class DollView : EntitySpriteView
     public Sprite[] rageFrames;
     public Sprite[] sorrowFrames;
     public Sprite[] fearFrames;
+    [Tooltip("最终 BOSS「遗忘」")]
+    public Sprite[] forgetFrames;
 
     [Tooltip("待机帧播放速度（帧/秒）")]
     [Min(0.5f)] public float idleFps = 4f;
@@ -53,7 +55,8 @@ public class DollView : EntitySpriteView
             case 1: return rageFrames;
             case 2: return sorrowFrames;
             case 3: return fearFrames;
-            default: return null;   // DK_FORGET 没有素材，继续用色块
+            case 4: return forgetFrames;
+            default: return null;
         }
     }
 

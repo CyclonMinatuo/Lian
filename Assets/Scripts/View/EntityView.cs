@@ -296,7 +296,7 @@ public class EntityView : MonoBehaviour
 
             int hpMax = Mathf.Max(1, snap.DollHpMax[i]);
             float ratio = Mathf.Clamp01(snap.DollHp[i] / (float)hpMax);
-            float barY = useFrames ? 2.12f : (boss ? 1.05f : 0.62f);
+            float barY = useFrames ? (boss ? 4.45f : 2.12f) : (boss ? 1.05f : 0.62f);
             Vector3 barPos = v.Pos + new Vector3(0f, barY, 0f);
             float barW = dv != null ? dv.hpBarWidth : HpBarW;
             float barH = dv != null ? dv.hpBarHeight : HpBarH;

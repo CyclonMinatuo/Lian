@@ -99,21 +99,25 @@ typedef struct {
     /* 人偶血量：BLANK / RAGE / SORROW / FEAR / FORGET */
     int dollHp0, dollHp1, dollHp2, dollHp3, dollHp4;
 
+    /* 索敌范围（切比雪夫距离）：1 = 以自己为中心的 3x3；0 = 不限制 */
+    int aggroRange;
+
     /* 空白木偶 */
-    int blankEvery, blankDmg, blankCd;   /* 3 / 6 / 10 */
+    int blankEvery, blankDmg, blankCd;   /* 5 / 6 / 10 */
 
     /* 怒木偶 */
     int rageRange, rageWindup, rageDashSteps, rageDashDmg, rageDashCd; /* 6/3/4/16/12 */
-    int rageEvery, rageMeleeDmg, rageMeleeCd;                          /* 4/12/10 */
+    int rageEvery, rageMeleeDmg, rageMeleeCd;                          /* 7/12/10 */
 
     /* 哀木偶 */
     int sorrowRange, sorrowEvery, sorrowProjDmg, sorrowSlow, sorrowCd; /* 5/10/8/8/9 */
+    int sorrowMoveEvery;                                               /* 5：后退间隔 */
 
     /* 惧木偶 */
-    int fearEvery, fearChasePercent, fearDmg, fearCd; /* 2 / 66(≈2/3) / 6 / 9 */
+    int fearEvery, fearChasePercent, fearDmg, fearCd; /* 3 / 66(≈2/3) / 6 / 9 */
 
     /* 遗忘 BOSS */
-    int forgetEvery, forgetDmg, forgetCd;      /* 3 / 10 / 10 */
+    int forgetEvery, forgetDmg, forgetCd;      /* 10 / 10 / 10 */
     int forgetPhaseEvery;                      /* 14 */
     int forgetSummonCount;                     /* 2 */
     int forgetBurstDmg;                        /* 八向弹 10 */
@@ -173,6 +177,7 @@ typedef struct {
     int t;                 /* 通用计时器 */
     int atkCd;             /* 攻击冷却帧 */
     int sane;              /* 1 = 尚存理智(抉择点) */
+    int aggro;             /* 0=未发现玩家，1=已锁定（进入 3x3 后永久） */
 } Doll;
 
 typedef struct { int active, x, y, dx, dy, dmg, slow, life; } Proj;

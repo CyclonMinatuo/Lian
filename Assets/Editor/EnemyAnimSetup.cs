@@ -18,6 +18,13 @@ public static class EnemyAnimSetup
     const string EnemyDir = "Assets/Art/Sprites/Enemies";
     const string BootScene = "Assets/Scenes/Boot.unity";
     const float TargetCells = 300f / 145f;   // 与玩家 walk 帧同一基准：2.069 格
+    const float BossCells = 4.2f;            // 最终 BOSS 显示高度（格）
+
+    /// <summary>按文件名决定显示高度：boss_* 用 4.2 格，其余 2.069 格。</summary>
+    static float CellsFor(string assetPath)
+    {
+        return Path.GetFileName(assetPath).StartsWith("boss_") ? BossCells : TargetCells;
+    }
 
     [MenuItem("Lian/6. 应用敌人动作帧")]
     public static void Apply()
@@ -43,14 +50,14 @@ public static class EnemyAnimSetup
                 // 用 PNG 文件头读真实像素高，别用 AssetDatabase.LoadAssetAtPath：
                 // 首次导入时纹理可能还没落地，所有路径会拿到同一个 256×256 占位对象。
                 var size = PngSize(path);
-                imp.spritePixelsPerUnit = size.y > 0 ? size.y / TargetCells : 145f;
+                imp.spritePixelsPerUnit = size.y > 0 ? size.y / CellsFor(path) : 145f;
 
                 var ts = new TextureImporterSettings();
                 imp.ReadTextureSettings(ts);
                 ts.spriteAlignment = (int)SpriteAlignment.Custom;
                 ts.spritePivot = new Vector2(0.5f, 0f);
                 imp.SetTextureSettings(ts);
-                imp.filterMode = FilterMode.Bilinear;
+                imp.filterMode = Path.GetFileName(path).StartsWith("boss_") ? FilterMode.Point : FilterMode.Bilinear;
                 imp.mipmapEnabled = false;
                 imp.alphaIsTransparency = true;
                 imp.textureCompression = TextureImporterCompression.Uncompressed;
@@ -84,6 +91,7 @@ public static class EnemyAnimSetup
         var rage = Get(groups, "enemy_rage");
         var sorrow = Get(groups, "enemy_sorrow");
         var fear = Get(groups, "enemy_fear");
+        var forget = Get(groups, "boss_forget");
 
         foreach (var dv in dolls)
         {
@@ -91,6 +99,7 @@ public static class EnemyAnimSetup
             dv.rageFrames = rage;
             dv.sorrowFrames = sorrow;
             dv.fearFrames = fear;
+            dv.forgetFrames = forget;
             dv.idleFps = 4f;
         }
 
@@ -98,8 +107,8 @@ public static class EnemyAnimSetup
         EditorSceneManager.SaveScene(scene);
 
         Debug.Log(string.Format(
-            "[Enemy] 已应用到 {0} 个 DollView：blank={1} rage={2} sorrow={3} fear={4}",
-            dolls.Length, blank.Length, rage.Length, sorrow.Length, fear.Length));
+            "[Enemy] 已应用到 {0} 个 DollView：blank={1} rage={2} sorrow={3} fear={4} forget={5}",
+            dolls.Length, blank.Length, rage.Length, sorrow.Length, fear.Length, forget.Length));
 
         Finish(0);
     }
