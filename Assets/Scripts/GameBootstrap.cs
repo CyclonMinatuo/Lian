@@ -41,6 +41,11 @@ public class GameBootstrap : MonoBehaviour
     public IntroPlayer intro;
     public Text errorText;
 
+    [Header("入口瓦片（索引 0~5 = 1~6 号结界）")]
+    public LevelTile[] gateTiles = new LevelTile[6];
+    [Header("已散去入口瓦片（通关后替换）")]
+    public LevelTile[] clearedGates = new LevelTile[6];
+
     Camera _cam;
     Canvas _canvas;
     Font _font;
@@ -52,6 +57,7 @@ public class GameBootstrap : MonoBehaviour
     DialogView _dialog;
     TitleView _title;
     Text _errorText;
+    AudioEventDetector _audio;
 
     const float HudRefHeight = 150f;
 
@@ -147,6 +153,10 @@ public class GameBootstrap : MonoBehaviour
         _cam.nearClipPlane = 0.1f;
         _cam.farClipPlane = 100f;
 
+        // 音频监听器：工程里没有任何 AudioListener，没有它所有 AudioSource 都不会出声。
+        if (_cam.GetComponent<AudioListener>() == null)
+            _cam.gameObject.AddComponent<AudioListener>();
+
         // GameLoop：优先用场景里预先挂好的（可在 Inspector 改参数资产），没有再新建。
         _loop = loop;
         if (_loop == null)
@@ -163,6 +173,9 @@ public class GameBootstrap : MonoBehaviour
         _map = worldRoot.AddComponent<MapView>();
         _map.Bind(cityMap, dg1Map, dg2Map, dg3Map, tileSet);
         _map.MapLayers = layers;
+        _map.BindFromLayers();   // 用 MapLayers 兜底重绑 CityMap，并扫描 1~6 号入口坐标
+        _map.gateTiles = gateTiles;
+        _map.clearedGates = clearedGates;
         _map.Build();
 
         // Entities 优先复用场景里预摆好的对象（玩家/人偶/弹幕槽位可拖拽、可换图）
@@ -213,6 +226,26 @@ public class GameBootstrap : MonoBehaviour
 
         if (_font == null)
             Debug.LogError("[Lian] 找不到中文字体，HUD 将无法显示中文");
+
+        // 右上角常驻退出按钮（标题/城市/结界都能点）
+        if (_canvas != null)
+        {
+            // UI 点击必须有 EventSystem；Boot 场景里没预置，运行时补一个
+            if (FindObjectOfType<UnityEngine.EventSystems.EventSystem>() == null)
+            {
+                var esGo = new GameObject("EventSystem",
+                    typeof(UnityEngine.EventSystems.EventSystem),
+                    typeof(UnityEngine.EventSystems.StandaloneInputModule));
+                if (Application.isPlaying) DontDestroyOnLoad(esGo);
+                Debug.Log("[Lian] 已补 EventSystem");
+            }
+            QuitButton.Create(_canvas.transform, _font);
+        }
+
+        // 音频：AudioManager 常驻单例，检测器挂在 Game 上
+        var audioGo = new GameObject("Audio");
+        audioGo.AddComponent<AudioManager>();
+        _audio = gameObject.AddComponent<AudioEventDetector>();
     }
 
     void BuildCanvas()
@@ -271,6 +304,8 @@ public class GameBootstrap : MonoBehaviour
         _dialog.Refresh(snap);
         _title.suppressed = introPlaying;   // 开场动画没播完前压住标题
         _title.Refresh(snap);
+        // 开场动画期间不驱动音频事件：BGM / 环境音要等视频播完才开始
+        if (_audio != null && !introPlaying) _audio.Detect(snap);
         UpdateCamera(snap);
     }
 

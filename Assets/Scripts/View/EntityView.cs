@@ -34,8 +34,20 @@ public class EntityView : MonoBehaviour
     float _idleT;
     float _lastMoveAt = -999f;
     int _moveFrames;
+    Vector3 _lunge;                // 攻击前冲的当前偏移（插值逼近）
+    float _scaleSmooth = 1f;       // 缩放的平滑值（重击会放大，直接跳会抖）
     Vector2Int _lastTile;
     bool _tileInit;
+
+    // 怒木偶冲刺补间：逻辑上一次瞬移最多 rageDashSteps 格，直接赋值看起来是"闪现"。
+    // 只对 DK_RAGE 生效，BOSS 的传送保持瞬移（那是设计上的消失-出现）。
+    [Header("怒木偶冲刺补间（秒，0=关闭）")]
+    public float dashLerpTime = 0.12f;
+    readonly Vector3[] _dashFrom = new Vector3[LianNative.MAX_DOLLS];
+    readonly Vector3[] _dashTo = new Vector3[LianNative.MAX_DOLLS];
+    readonly Vector3[] _dashPos = new Vector3[LianNative.MAX_DOLLS];
+    readonly float[] _dashT = new float[LianNative.MAX_DOLLS];
+    readonly bool[] _dashInit = new bool[LianNative.MAX_DOLLS];
 
     class DollVis
     {
@@ -176,25 +188,30 @@ public class EntityView : MonoBehaviour
 
         PlayerView pv = playerView;
 
-        // 攻击前冲 / 闪避位移
+        // 攻击前冲：用插值逼近目标偏移。直接加减会让角色在攻击起始/结束帧各瞬跳 0.12~0.22 格，
+        // 视觉上就是抽搐；这里每帧只走 45% 的差值。
+        Vector3 lungeTarget = Vector3.zero;
         if (snap.PAct == LianNative.ST_LIGHT || snap.PAct == LianNative.ST_HEAVY)
         {
             float push = snap.PAct == LianNative.ST_HEAVY
                 ? (pv != null ? pv.heavyLunge : 0.22f)
                 : (pv != null ? pv.lightLunge : 0.12f);
             int f = snap.PFace;
-            target += new Vector3(LianNativeFdx(f), LianNativeFdy(f)) * push;
+            lungeTarget = new Vector3(LianNativeFdx(f), LianNativeFdy(f)) * push;
         }
+        _lunge = Vector3.Lerp(_lunge, lungeTarget, 0.45f);
+        target += _lunge;
 
-        // 位置与逻辑格严格同步（不做插值）：插值会让视觉位置滞后逻辑位置约 1 格，
-        // 玩家看起来在离墙一格处停下，就是"未知空气墙"。逻辑是 45ms 一格，视觉也按格跳。
+        // 位置与逻辑格严格同步（不做格间插值）：插值会让视觉位置滞后逻辑位置约 1 格，
+        // 玩家看起来在离墙一格处停下，就是"未知空气墙"。这里只对攻击前冲做平滑。
         _playerPos = target;
         _player.transform.position = _playerPos;
 
         float scale = snap.PAct == LianNative.ST_HEAVY
             ? (pv != null ? pv.heavyScale : 1.1f)
             : (pv != null ? pv.normalScale : 0.86f);
-        _player.transform.localScale = Vector3.one * scale;
+        _scaleSmooth = Mathf.Lerp(_scaleSmooth <= 0f ? scale : _scaleSmooth, scale, 0.4f);
+        _player.transform.localScale = Vector3.one * _scaleSmooth;
 
         Color c = pv != null ? pv.normalColor : PlaceholderArt.Player;
         if (snap.PAct == LianNative.ST_DODGE) c.a = pv != null ? pv.dodgeAlpha : 0.4f;
@@ -273,7 +290,42 @@ public class EntityView : MonoBehaviour
             }
 
             Vector3 target = _map.TileToWorld(snap.DollX[i], snap.DollY[i]);
-            v.Pos = target;   // 与逻辑格同步，避免命中判定与视觉错位
+            bool isRage = snap.DollKind[i] == LianNative.DK_RAGE;
+
+            /* 怒木偶冲刺是逻辑层一次瞬移（最多 rageDashSteps 格）。
+               直接在渲染上跳过去就是"闪现"，这里做一次短补间：位移超过 1.5 格
+               视为冲刺，用 dashLerpTime 滑过去。BOSS 传送不受影响。 */
+            if (!_dashInit[i])
+            {
+                _dashInit[i] = true;
+                _dashPos[i] = target;
+                _dashT[i] = 1f;
+            }
+            else if (isRage && dashLerpTime > 0f)
+            {
+                if (Vector3.Distance(_dashPos[i], target) > 1.5f)
+                {
+                    _dashFrom[i] = _dashPos[i];
+                    _dashTo[i] = target;
+                    _dashT[i] = 0f;
+                }
+                if (_dashT[i] < 1f)
+                {
+                    _dashT[i] = Mathf.Min(1f, _dashT[i] + Time.deltaTime / dashLerpTime);
+                    _dashPos[i] = Vector3.Lerp(_dashFrom[i], _dashTo[i], _dashT[i]);
+                }
+                else
+                {
+                    _dashPos[i] = target;
+                }
+            }
+            else
+            {
+                _dashPos[i] = target;
+                _dashT[i] = 1f;
+            }
+
+            v.Pos = _dashPos[i];   // 冲刺时显示位置短暂滞后逻辑位置，结束后完全对齐
 
             bool boss = snap.DollKind[i] == LianNative.DK_FORGET;
             var dv = v.View;

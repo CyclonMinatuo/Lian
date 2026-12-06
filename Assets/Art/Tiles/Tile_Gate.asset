@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 32112ad8eab318b46a2f400266b80141, type: 3}
   m_Name: Tile_Gate
   m_EditorClassIdentifier: 
-  m_Sprite: {fileID: 21300000, guid: f255a9f58e1953f40b8c32bea5b717ae, type: 3}
-  m_Color: {r: 0.41568628, g: 0.3529412, b: 0.16470589, a: 1}
+  m_Sprite: {fileID: 21300000, guid: e77fd39031b5cf147963d6d6557719e1, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Transform:
     e00: 1
     e01: 0

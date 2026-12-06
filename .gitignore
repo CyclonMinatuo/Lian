@@ -43,3 +43,4 @@ _tmp/
 
 # Windows 保留设备名（git 无法 stat）
 /CON
+gate_debug.txt

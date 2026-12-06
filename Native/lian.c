@@ -31,7 +31,8 @@ void Lian_DefaultParams(LianParams* o)
 
     o->lightCost = 10; o->heavyCost = 25; o->dodgeCost = 20; o->parryCost = 15;
 
-    o->rewindCost = 20; o->rewindCostPassive = 35;
+    o->rewindCost = 5; o->rewindCostPassive = 35;
+    o->rewindHeal = 40;
     o->rewindInv = 10; o->passiveInv = 12;
 
     o->stamRegen = 3;
@@ -51,11 +52,11 @@ void Lian_DefaultParams(LianParams* o)
 
     o->blankEvery = 5; o->blankDmg = 6; o->blankCd = 10;
 
-    o->rageRange = 6; o->rageWindup = 3; o->rageDashSteps = 4; o->rageDashDmg = 16; o->rageDashCd = 12;
+    o->rageRange = 6; o->rageWindup = 3; o->rageDashSteps = 4; o->rageDashDmg = 30; o->rageDashCd = 12;
     o->rageEvery = 7; o->rageMeleeDmg = 12; o->rageMeleeCd = 10;
 
     o->sorrowRange = 5; o->sorrowEvery = 10; o->sorrowProjDmg = 8; o->sorrowSlow = 8; o->sorrowCd = 9;
-    o->sorrowMoveEvery = 5;
+    o->sorrowMoveEvery = 0;   /* 0 = 炮台，不移动（字段保留兼容旧资产）*/
 
     o->fearEvery = 3; o->fearChasePercent = 66; o->fearDmg = 6; o->fearCd = 9;
 
@@ -346,6 +347,14 @@ static const char* END_D[] = {
 /* ================= 工具 ================= */
 static int mdist(int x1, int y1, int x2, int y2)
 { return abs(x1 - x2) + abs(y1 - y2); }
+
+/* 切比雪夫距离：aggroRange=1 时正好是「以自己为中心的 3x3」九宫格。
+   注意 mdist 是曼哈顿距离，<=1 只覆盖十字四格（不含斜角），索敌要用这个。 */
+static int cheb(int x1, int y1, int x2, int y2)
+{
+    int dx = abs(x1 - x2), dy = abs(y1 - y2);
+    return dx > dy ? dx : dy;
+}
 
 /* 该格是否有人偶（防止重叠） */
 static int doll_at(int x, int y)
@@ -844,7 +853,7 @@ static void try_rewind(void)
         return;
     }
     p->memory -= GP.rewindCost;
-    p->hp = p->hpMax;
+    { int h = p->hp + GP.rewindHeal; p->hp = h > p->hpMax ? p->hpMax : h; }
     p->stam = p->stamMax;
     p->invT = GP.rewindInv;
     p->slowT = 0;
@@ -919,25 +928,25 @@ void player_update(int key, int keySpecial)
         try_rewind();
         return;
     case 'e':                                   /* 交互 */
-        /* 出口：先看脚下，再看四邻（玩家常直接站在出口格上） */
-        if (G.dg.cleared) {
-            int d;
-            if (p->x >= 0 && p->y >= 0 && p->x < AR_W && p->y < AR_H
-                && G.dg.grid[p->y][p->x] == 'E') {
-                G.dgCleared[G.dg.idx] = 1;
-                exit_to_city();
-                push_msg("你回到现实。结界散去，这里的风声正常了。");
-                return;
-            }
-            for (d = 0; d < 4; d++) {
+        /* 出口：脚下或四邻任一方向有 E 就算站在出口上 */
+        {
+            int onExit, adjExit = 0, d;
+            onExit = (p->x >= 0 && p->y >= 0 && p->x < AR_W && p->y < AR_H
+                      && G.dg.grid[p->y][p->x] == 'E');
+            for (d = 0; d < 4 && !adjExit; d++) {
                 int ex = p->x + FDX[d], ey = p->y + FDY[d];
                 if (ex < 0 || ey < 0 || ex >= AR_W || ey >= AR_H) continue;
-                if (G.dg.grid[ey][ex] == 'E') {
+                if (G.dg.grid[ey][ex] == 'E') adjExit = 1;
+            }
+            if (onExit || adjExit) {
+                if (G.dg.cleared) {
                     G.dgCleared[G.dg.idx] = 1;
                     exit_to_city();
                     push_msg("你回到现实。结界散去，这里的风声正常了。");
-                    return;
+                } else {
+                    push_msg("出口被结界封着。先清剿人偶。");
                 }
+                return;
             }
         }
         /* 尚存理智的人偶 */
@@ -983,16 +992,18 @@ void player_update(int key, int keySpecial)
             G.dg.grid[p->y][p->x] = '.';
             lian_clue_found();
         }
-        /* 出口提示 */
+        /* 出口提示（脚下 + 四邻，站在出口格上也要提示） */
         {
-            int d;
-            for (d = 0; d < 4; d++) {
+            int d, near;
+            near = (p->x >= 0 && p->y >= 0 && p->x < AR_W && p->y < AR_H
+                    && G.dg.grid[p->y][p->x] == 'E');
+            for (d = 0; d < 4 && !near; d++) {
                 int ex = p->x + FDX[d], ey = p->y + FDY[d];
                 if (ex < 0 || ey < 0 || ex >= AR_W || ey >= AR_H) continue;
-                if (G.dg.grid[ey][ex] == 'E') {
-                    push_msg(G.dg.cleared ? "出口已开启，按 E 离开结界。" : "出口被结界封着。先清剿人偶。");
-                }
+                if (G.dg.grid[ey][ex] == 'E') near = 1;
             }
+            if (near)
+                push_msg(G.dg.cleared ? "出口已开启，按 E 离开结界。" : "出口被结界封着。先清剿人偶。");
         }
     }
 }
@@ -1112,7 +1123,7 @@ void dolls_update(void)
 
         /* 索敌：进入以自己为中心的 (2*aggroRange+1)^2 视野后永久锁定 */
         if (GP.aggroRange > 0 && !d->aggro
-            && mdist(d->x, d->y, G.p.x, G.p.y) <= GP.aggroRange)
+            && cheb(d->x, d->y, G.p.x, G.p.y) <= GP.aggroRange)
             d->aggro = 1;
 
         /* 硬直 */
@@ -1122,7 +1133,7 @@ void dolls_update(void)
 
         case DK_BLANK:      /* 空白木偶：慢速逼近，近战 */
             if (can_aggro(d) && GP.blankEvery > 0 && G.frame % GP.blankEvery == 0) step_toward(d, p->x, p->y, 1);
-            if (mdist(d->x, d->y, p->x, p->y) == 1 && d->atkCd == 0) {
+            if (mdist(d->x, d->y, p->x, p->y) <= 1 && d->atkCd == 0) {
                 doll_hit_player(d, GP.blankDmg, 0);
                 d->atkCd = GP.blankCd;
             }
@@ -1144,29 +1155,33 @@ void dolls_update(void)
                         }
                     }
                     d->atkCd = GP.rageDashCd;
+                    d->dashed = 1;                 /* 每场战斗只冲一次，之后贴脸肉搏 */
                 }
                 break;
             }
-            if (d->atkCd == 0 && mdist(d->x, d->y, p->x, p->y) <= GP.rageRange) {
+            if (can_aggro(d) && !d->dashed && d->atkCd == 0 && mdist(d->x, d->y, p->x, p->y) <= GP.rageRange) {
                 d->t = GP.rageWindup;                          /* 进入蓄力 */
                 break;
             }
             if (can_aggro(d) && GP.rageEvery > 0 && G.frame % GP.rageEvery == 0) step_toward(d, p->x, p->y, 1);
-            if (mdist(d->x, d->y, p->x, p->y) == 1 && d->atkCd == 0) {
+            if (mdist(d->x, d->y, p->x, p->y) <= 1 && d->atkCd == 0) {
                 doll_hit_player(d, GP.rageMeleeDmg, 0);
                 d->atkCd = GP.rageMeleeCd;
             }
             break;
 
-        case DK_SORROW:     /* 哀木偶：保持距离，远程减速弹 */
-            if (can_aggro(d) && GP.sorrowMoveEvery > 0 && G.frame % GP.sorrowMoveEvery == 0
-                && mdist(d->x, d->y, p->x, p->y) < GP.sorrowRange)
-                step_toward(d, d->x + (d->x - p->x), d->y + (d->y - p->y), 1);
-            if (GP.sorrowEvery > 0 && G.frame % GP.sorrowEvery == 0 && d->atkCd == 0) {
-                int dx = (p->x > d->x) - (p->x < d->x);
-                int dy = (p->y > d->y) - (p->y < d->y);
-                if (can_aggro(d) && (dx || dy)) fire(d->x, d->y, dx, dy, GP.sorrowProjDmg, GP.sorrowSlow);
-                d->atkCd = GP.sorrowCd;
+        case DK_SORROW:     /* 哀木偶：炮台，站定远程射击（不移动，射程内才开火） */
+            {
+                int attackFrame = (can_aggro(d) && GP.sorrowEvery > 0
+                                   && G.frame % GP.sorrowEvery == 0 && d->atkCd == 0
+                                   && mdist(d->x, d->y, p->x, p->y) <= GP.sorrowRange);
+                if (attackFrame) {
+                    int dx = (p->x > d->x) - (p->x < d->x);
+                    int dy = (p->y > d->y) - (p->y < d->y);
+                    if (dx || dy) fire(d->x, d->y, dx, dy, GP.sorrowProjDmg, GP.sorrowSlow);
+                    else doll_hit_player(d, GP.sorrowProjDmg, GP.sorrowSlow);  /* 重合：贴身伤害 */
+                    d->atkCd = GP.sorrowCd;
+                }
             }
             break;
 
@@ -1175,7 +1190,7 @@ void dolls_update(void)
                 if ((rand() % 100) < GP.fearChasePercent) step_toward(d, p->x, p->y, 1);
                 else random_step(d);
             }
-            if (mdist(d->x, d->y, p->x, p->y) == 1 && d->atkCd == 0) {
+            if (mdist(d->x, d->y, p->x, p->y) <= 1 && d->atkCd == 0) {
                 doll_hit_player(d, GP.fearDmg, 0);
                 d->atkCd = GP.fearCd;
             }
@@ -1183,7 +1198,7 @@ void dolls_update(void)
 
         case DK_FORGET:     /* BOSS 遗忘：召唤 / 弹幕 / 传送 */
             if (can_aggro(d) && GP.forgetEvery > 0 && G.frame % GP.forgetEvery == 0) step_toward(d, p->x, p->y, 1);
-            if (mdist(d->x, d->y, p->x, p->y) == 1 && d->atkCd == 0) {
+            if (mdist(d->x, d->y, p->x, p->y) <= 1 && d->atkCd == 0) {
                 doll_hit_player(d, GP.forgetDmg, 0);
                 d->atkCd = GP.forgetCd;
             }

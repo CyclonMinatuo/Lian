@@ -77,7 +77,8 @@ typedef struct {
     int lightCost, heavyCost, dodgeCost, parryCost;
 
     /* 回溯 */
-    int rewindCost, rewindCostPassive;   /* 记忆代价 20 / 35 */
+    int rewindCost, rewindCostPassive;   /* 记忆代价 5 / 35 */
+    int rewindHeal;                      /* 主动回溯回血量（不超上限） */
     int rewindInv, passiveInv;           /* 无敌帧 10 / 12 */
 
     /* 体力回复（空闲每帧） */
@@ -114,7 +115,7 @@ typedef struct {
 
     /* 哀木偶 */
     int sorrowRange, sorrowEvery, sorrowProjDmg, sorrowSlow, sorrowCd; /* 5/10/8/8/9 */
-    int sorrowMoveEvery;                                               /* 5：后退间隔 */
+    int sorrowMoveEvery;                                               /* 7：后退间隔（7 帧 1 格） */
 
     /* 惧木偶 */
     int fearEvery, fearChasePercent, fearDmg, fearCd; /* 3 / 66(≈2/3) / 6 / 9 */
@@ -181,6 +182,7 @@ typedef struct {
     int atkCd;             /* 攻击冷却帧 */
     int sane;              /* 1 = 尚存理智(抉择点) */
     int aggro;             /* 0=未发现玩家，1=已锁定（进入 3x3 后永久） */
+    int dashed;            /* 1 = 已经冲过一次（每场战斗只冲一次） */
 } Doll;
 
 typedef struct { int active, x, y, dx, dy, dmg, slow, life; } Proj;

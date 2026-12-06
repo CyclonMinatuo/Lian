@@ -96,6 +96,14 @@ public static class SceneSplitBuilder
             tiles["Tile_Clue"], tiles["Tile_DollBlank"], tiles["Tile_DollRage"], tiles["Tile_DollSorrow"],
             tiles["Tile_DollFear"], tiles["Tile_DollSane"], tiles["Tile_DollBoss"],
         };
+        // 入口瓦片（Gate1~6 由 GateSplitter 生成、Gate1C~6C 由 PortalArt 生成，都不在 tiles 字典里）
+        boot.gateTiles = new LevelTile[6];
+        boot.clearedGates = new LevelTile[6];
+        for (int gi = 1; gi <= 6; gi++)
+        {
+            boot.gateTiles[gi - 1] = AssetDatabase.LoadAssetAtPath<LevelTile>("Assets/Art/Tiles/Tile_Gate" + gi + ".asset");
+            boot.clearedGates[gi - 1] = AssetDatabase.LoadAssetAtPath<LevelTile>("Assets/Art/Tiles/Tile_Gate" + gi + "C.asset");
+        }
 
         var loopGo = new GameObject("GameLoop");
         var loop = loopGo.AddComponent<GameLoop>();

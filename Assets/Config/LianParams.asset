@@ -23,8 +23,9 @@ MonoBehaviour:
     heavyCost: 25
     dodgeCost: 20
     parryCost: 15
-    rewindCost: 20
+    rewindCost: 5
     rewindCostPassive: 35
+    rewindHeal: 40
     rewindInv: 10
     passiveInv: 12
     stamRegen: 3
@@ -54,7 +55,7 @@ MonoBehaviour:
     rageRange: 6
     rageWindup: 3
     rageDashSteps: 4
-    rageDashDmg: 16
+    rageDashDmg: 30
     rageDashCd: 12
     rageEvery: 7
     rageMeleeDmg: 12
@@ -64,7 +65,7 @@ MonoBehaviour:
     sorrowProjDmg: 8
     sorrowSlow: 8
     sorrowCd: 9
-    sorrowMoveEvery: 5
+    sorrowMoveEvery: 0
     fearEvery: 3
     fearChasePercent: 66
     fearDmg: 6

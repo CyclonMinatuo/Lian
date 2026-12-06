@@ -35,7 +35,7 @@ public static class NativeCheck
             if (snap.State != LianNative.GS_CITY) { Debug.LogError("[LianCheck] expected CITY"); code = 4; }
 
             // 地图行解码验证
-            string row5 = LianNative.DecodeRow(snap.CityGrid, 5, LianNative.MAP_W + 1);
+            string row5 = LianNative.DecodeRow(snap.CityGrid, 5, LianNative.MAP_W);
             Debug.Log($"[LianCheck] city row5 = [{row5}] len={row5.Length}");
 
             LianNative.Lian_Tick(0, 77);
